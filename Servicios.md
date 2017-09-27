@@ -29,3 +29,6 @@ Filtrar la lista de servicios para mostrar los relacionados con Hyper-V
 ```powershell
 Get-Service | Where-Object -FilterScript {$_.DisplayName -like "*hyper-v*"}
 ```
+# Referencia
+Microsoft Docs:
+*[Get-Service] (https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)
