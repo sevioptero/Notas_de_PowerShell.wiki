@@ -8,3 +8,5 @@ Podemos enlazar varios comandos canalizando las salidas de estos:
 ```powershell
 Join-Path -Path $vmDestPath -ChildPath $vmClonedDir | Join-Path -ChildPath "$vmId\Virtual Machines\" | Join-Path -ChildPath "$vmId.xml"
 ```
+## Referencia
+[Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path?view=powershell-5.1)
