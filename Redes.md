@@ -3,7 +3,6 @@
 New-PSDrive -Name Z -PSProvider FileSystem -Root \\Servidor\Carpeta -Credential Dominio\Nombre.Usuario
 ```
 Z es la unidad en la que se mapeará la carpeta compartida
-# Referencia
 # Cambiar el tipo de localización de red
 Cambiar la localización de red (Dominio, Pública o Privada). Para establecer en privada la conexión de nombre Red
 ```powershell
@@ -14,8 +13,8 @@ Set-NetConnectionProfile -Name $nombre -NetworkCategory Private
 ```powershell
 Add-VpnConnection -Name My-VPN -ServerAddress vpn.domain.es -TunnelType IKEv2 -AllUserConnection -AuthenticationMethod EAP -EncryptionLevel Required -RememberCredential -PassThru
 ```
-# Cambiar el nombre de equipo
 
+# Referencia
 Microsoft Docs:
 * [New-PSDrive](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/New-PSDrive)
 * [Get-NetConnectionProfile](https://docs.microsoft.com/es-es/powershell/module/netconnection/get-netconnectionprofile)
