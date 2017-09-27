@@ -23,3 +23,9 @@ Suspende el servicio de Windows Update
 ```powershell
 Suspend-Service -Name wuauserv
 ```
+No todos los servicios se pueden suspender
+# Filtrar servicios
+Filtrar la lista de servicios para mostrar los relacionados con Hyper-V
+```powershell
+Get-Service | Where-Object -FilterScript {$_.DisplayName -like "*hyper-v*"}
+```
