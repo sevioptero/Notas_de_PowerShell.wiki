@@ -1,5 +1,5 @@
 # Mostrar los servicios de Windows
-Muestra todos los servivios de Windows
+Muestra todos los servicios de Windows
 ```powershell
 Get-Service
 ```
