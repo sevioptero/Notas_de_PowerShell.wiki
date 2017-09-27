@@ -24,6 +24,11 @@ Suspende el servicio de Windows Update
 Suspend-Service -Name wuauserv
 ```
 No todos los servicios se pueden suspender
+# Reiniciar un servicio 
+Reinicia el servicio de Windows Update
+```powershell
+Restart-Service -Name wuauserv
+```
 # Filtrar servicios
 Filtrar la lista de servicios para mostrar los relacionados con Hyper-V
 ```powershell
@@ -35,3 +40,4 @@ Microsoft Docs:
 * [Start-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/start-service?view=powershell-5.1)
 * [Stop-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/stop-service?view=powershell-5.1)
 * [Suspend-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/suspend-service?view=powershell-5.1)
+* [Restart-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/restart-service?view=powershell-5.1)
