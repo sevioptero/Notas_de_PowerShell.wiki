@@ -1,3 +1,8 @@
+# Muestra un listado de las "características" de Windows que están instaladas
+Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución.
+```powershell
+Get-WindowsCapability -Online | Where-Object -FilterScript { $_.State -eq "Installed" }
+```
 # Instalar el framework .Net 3.5
 Instala el framework .Net 3.5 en la instalación actual de Windows, estando el origen de instalación (el medio de instalación de Windows) en D:.
 ```powershell
@@ -54,6 +59,11 @@ Elimina la aplicación Microsoft 3D Viewer para el usuario actual
 ```powershell
 Get-AppxPackage -Name *3DViewer* | Remove-AppxPackage
 ```
+# Listar todas las aplicaciones UWP provisionadas en Windows 10
+Muestra un listado con las aplicaciones .appx que están aprovisionadas en el sistema y que serán instaladas a cada usuario cuando se cree su perfil.
+```powershell
+Get-AppxProvisionedPackage -Online | Format-Table DisplayName, Version
+```
 # Listar todas las aplicaciones instaladas en Windows
 Muestra un listado de las aplicaciones convencionales (las no UWP) instalas en Windows.
 ```powershell
@@ -73,10 +83,12 @@ Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "
 
 # Referencia
 ### Microsoft Docs:
+* [Get-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/get-windowscapability)
 * [Add-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/add-windowscapability)
 * [Remove-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/remove-windowscapability)
 * [Get-AppxPackage](https://docs.microsoft.com/es-es/powershell/module/appx/get-appxpackage)
 * [Remove-AppxPackage](https://docs.microsoft.com/es-es/powershell/module/appx/remove-appxpackage)
+* [Get-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/get-appxprovisionedpackage)
 * [Add-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/add-appxprovisionedpackage)
 * [Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
 * [Format-Table](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/format-table)
