@@ -18,11 +18,12 @@ Remove-AppxProvisionedPackage -online -PackageName Microsoft.BingWeather_4.9.51.
 ```
 
 # Listar las aplicaciones .appx que están instaladas para el usuario actual
+Muestra todas las aplicaciones que están instaladas enla cuenta del usuario actual.
 ```powershell
 Get-AppxPackage
 ```
 # Listar las aplicaciones .appx que están instaladas para el usuario actual, pero visualizándolas en modo tabla
-Muestra un listado de las aplicaciones instaladas, pero las muestra en formato tabla y visualizando solo el nombre y la versión del paquete.
+Muestra un listado de las aplicaciones instaladas en la cuenta del usuario actual, pero las muestra en formato tabla y visualizando solo el nombre y la versión del paquete.
 ```powershell
 Get-AppxPackage | Format-Table Name, Version
 ```
@@ -41,12 +42,25 @@ Comprueba si el paquete BingWeather está instalado en la cuenta del usuario Use
 ```powershell
 Get-AppxPackage -Name *BingWeather* -User User01
 ```
-
 # Eliminar una aplicación .appx para un usuario
+Elimina la aplicación Microsoft 3D Viewer para el usuario actual
+```powershell
+Get-AppxPackage -Name *3DViewer* | Remove-AppxPackage
+```
+# Listar todas las aplicaciones instaladas en Windows
+Muestra un listado de las aplicaciones convencionales (las no UWP) instalas en Windows.
+```powershell
+Get-WmiObject -Class Win32_Product | Format-Table Name, Version
+```
 
 
 # Referencia
 ### Microsoft Docs:
 * [Add-WindowsCapability](https://docs.microsoft.com/en-us/powershell/module/dism/add-windowscapability)
+* [Remove-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/remove-windowscapability)
 * [Get-AppxPackage](https://docs.microsoft.com/en-us/powershell/module/appx/get-appxpackage)
+* [Remove-AppxPackage](https://docs.microsoft.com/en-us/powershell/module/appx/remove-appxpackage)
+* [Add-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/add-appxprovisionedpackage)
 * [Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
+* [Format-Table](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/format-table)
+* [Get-WmiObject](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-wmiobject)
