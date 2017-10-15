@@ -1,4 +1,4 @@
-# Muestra un listado de las "características" de Windows que están instaladas
+# Muestra un listado de las características de Windows que están instaladas
 Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución.
 ```powershell
 Get-WindowsCapability -Online | Where-Object -FilterScript { $_.State -eq "Installed" }
