@@ -6,15 +6,47 @@ D: es la unidad donde está el medio de instalación de Windows.
 
 # Eliminar un paquete de aplicación (.appx) de una imagen de Windows
 Elimina la aplicación indicada de la imagen de Windows (WIM) que tengamos montada en c:\offline.
+Esto elimina la aplicación para todos los usuarios.
 ```powershell
 Remove-AppxProvisionedPackage -Path c:\offline -PackageName Microsoft.BingWeather_4.9.51.0_neutral_~_8wekyb3d8bbwe
 ```
 # Eliminar un paquete de aplicación (.appx) de Windows
 Similar a lo anterior, pero el parámetro -online hace que el comando se refiera a la instalación de Windows en ejecución.
+Esto elimina la aplicación para todos los usuarios.
 ```powershell
 Remove-AppxProvisionedPackage -online -PackageName Microsoft.BingWeather_4.9.51.0_neutral_~_8wekyb3d8bbwe
 ```
+
+# Listar las aplicaciones .appx que están instaladas para el usuario actual
+```powershell
+Get-AppxPackage
+```
+# Listar las aplicaciones .appx que están instaladas para el usuario actual, pero visualizándolas en modo tabla
+Muestra un listado de las aplicaciones instaladas, pero las muestra en formato tabla y visualizando solo el nombre y la versión del paquete.
+```powershell
+Get-AppxPackage | Format-Table Name, Version
+```
+# Listar las aplicaciones .appx que están instaladas para el usuario indicado
+Muestra un listado de las aplicaciones instaladas en la cuenta del usuario User01
+```powershell
+Get-AppxPackage -User User01
+```
+# Listar las aplicaciones .appx que están instaladas para cada usuario
+Muestra un listado de las aplicaciones instaladas para cada cuenta de usuario
+```powershell
+Get-AppxPackage -AllUsers
+```
+# Comprueba si una aplicación .appx dada está instalada en la cuenta del usuario indicado
+Comprueba si el paquete BingWeather está instalado en la cuenta del usuario User01.
+```powershell
+Get-AppxPackage -Name *BingWeather* -User User01
+```
+
+# Eliminar una aplicación .appx para un usuario
+
+
 # Referencia
 ### Microsoft Docs:
 * [Add-WindowsCapability](https://docs.microsoft.com/en-us/powershell/module/dism/add-windowscapability)
+* [Get-AppxPackage](https://docs.microsoft.com/en-us/powershell/module/appx/get-appxpackage)
 * [Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
