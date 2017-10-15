@@ -73,10 +73,10 @@ Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "
 
 # Referencia
 ### Microsoft Docs:
-* [Add-WindowsCapability](https://docs.microsoft.com/en-us/powershell/module/dism/add-windowscapability)
+* [Add-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/add-windowscapability)
 * [Remove-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/remove-windowscapability)
-* [Get-AppxPackage](https://docs.microsoft.com/en-us/powershell/module/appx/get-appxpackage)
-* [Remove-AppxPackage](https://docs.microsoft.com/en-us/powershell/module/appx/remove-appxpackage)
+* [Get-AppxPackage](https://docs.microsoft.com/es-es/powershell/module/appx/get-appxpackage)
+* [Remove-AppxPackage](https://docs.microsoft.com/es-es/powershell/module/appx/remove-appxpackage)
 * [Add-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/add-appxprovisionedpackage)
 * [Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
 * [Format-Table](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/format-table)
