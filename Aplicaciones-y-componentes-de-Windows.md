@@ -4,7 +4,7 @@ Instala el framework .Net 3.5 en la instalación actual de Windows, estando el o
 Add-WindowsCapability -Online -Name NetFx3~~~~ -Source D:\sources\sxs
 ```
 D: es la unidad donde está el medio de instalación de Windows.
-## Eliminar el framework .Net 3.5
+# Eliminar el framework .Net 3.5
 Elimina el framework .Net 3.5 de la instalación actual de Windows
 ```powershell
 Remove-WindowsCapability -Online -Name NetFx3~~~~
