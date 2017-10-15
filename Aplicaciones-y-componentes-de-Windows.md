@@ -59,6 +59,16 @@ Muestra un listado de las aplicaciones convencionales (las no UWP) instalas en W
 ```powershell
 Get-WmiObject -Class Win32_Product | Format-Table Name, Version
 ```
+# Listar las aplicaciones instaladas en Windows 10 (con cliente SCCM instalado)
+Muestra un listado de las aplicaciones instaladas en el sistema, mostrando para cada una el nombre y la versión. Es igual que el método anterior pero este es más rápido pero solo se puede usar si está instalado el cliente SMS/SCCM.
+```powershell
+Get-WmiObject -Class Win32Reg_AddRemovePrograms | Format-Table DisplayName, Version
+```
+# Listar una aplicación en concreto
+Muestra las aplicaciones que en su nombre aparece la palabra Java, mostrando el nombre y la versión.
+```powershell
+Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "*java*"} | Format-Table Name, Version
+```
 
 
 # Referencia
