@@ -16,5 +16,5 @@ Remove-AppxProvisionedPackage -online -PackageName Microsoft.BingWeather_4.9.51.
 ```
 # Referencia
 *Microsoft Docs:
-..*[Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
-..*[Add-WindowsCapability](https://docs.microsoft.com/en-us/powershell/module/dism/add-windowscapability)
+-[Add-WindowsCapability](https://docs.microsoft.com/en-us/powershell/module/dism/add-windowscapability)
+-[Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
