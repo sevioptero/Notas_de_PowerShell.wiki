@@ -14,6 +14,17 @@ Muestra el estado de la característica opcional "SMB1Protocol".
 ```powershell
 Get-WindowsOptionalFeature -Online | Where-Object -FilterScript {$_.FeatureName -eq "SMB1Protocol"}
 ```
+## Añadir Windows Media Player.
+Añade la característica opcional Windows Media Player al Windows en ejecución. Si esta característica precisa que esté habilitada una caractrerística previa, ésta se habilitará también.
+```powershell
+Enable-WindowsOptionalFeature -Online -All –FeatureName "WindowsMediaPlayer"
+```
+## Deshabilita Windows Media Player.
+Deshabilita la característica opcional Windows Media Player del Windows en ejecución. 
+Con el parámetro -remove elimina además todos sus archivos excepto el manifest.
+```powershell
+Disable-WindowsOptionalFeature -Online -FeatureName "WindowsMediaPlayer"
+```
 # Windows Capabilities
 ## Muestra un listado de las características de Windows que están instaladas
 Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución, en formato tabla.
@@ -102,6 +113,8 @@ Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "
 ### Microsoft Docs:
 * [Get-WindowsOptionalFeature](https://docs.microsoft.com/es-es/powershell/module/dism/get-windowsoptionalfeature)
 * [Features On Demand V2 (Capabilities)](https://docs.microsoft.com/es-es/windows-hardware/manufacture/desktop/features-on-demand-v2--capabilities)
+* [Enable-WindowsOptionalFeature](https://docs.microsoft.com/es-es/powershell/module/dism/enable-windowsoptionalfeature)
+* [Disable-WindowsOptionalFeature](https://docs.microsoft.com/es-es/powershell/module/dism/disable-windowsoptionalfeature)
 * [Get-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/get-windowscapability)
 * [Add-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/add-windowscapability)
 * [Remove-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/remove-windowscapability)
