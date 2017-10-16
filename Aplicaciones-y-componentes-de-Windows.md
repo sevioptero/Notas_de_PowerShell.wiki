@@ -9,13 +9,12 @@ Muestra el estado de las características opcionales disponibles en la instalaci
 ```powershell
 Get-WindowsOptionalFeature -Online | Where-Object -FilterScript {$_.State -eq "Enabled"} | Format-Table
 ```
-
 ## Consultar el estado de una característica en la instalación de Windows en ejecución.
 Muestra el estado de la característica opcional "SMB1Protocol".
 ```powershell
 Get-WindowsOptionalFeature -Online | Where-Object -FilterScript {$_.FeatureName -eq "SMB1Protocol"}
 ```
-
+# Windows Capabilities
 ## Muestra un listado de las características de Windows que están instaladas
 Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución, en formato tabla.
 ```powershell
@@ -33,7 +32,7 @@ Elimina el framework .Net 3.5 de la instalación actual de Windows
 Remove-WindowsCapability -Online -Name NetFx3~~~~
 ```
 D: es la unidad donde está el medio de instalación de Windows.
-
+# Aplicaciones .appx
 ## Eliminar un paquete de aplicación (.appx) de una imagen de Windows
 Elimina la aplicación indicada de la imagen de Windows (WIM) que tengamos montada en c:\offline.
 Esto elimina la aplicación para todos los usuarios.
@@ -46,7 +45,6 @@ Esto elimina la aplicación para todos los usuarios.
 ```powershell
 Remove-AppxProvisionedPackage -online -PackageName Microsoft.BingWeather_4.9.51.0_neutral_~_8wekyb3d8bbwe
 ```
-
 ## Listar las aplicaciones .appx que están instaladas para el usuario actual
 Muestra todas las aplicaciones que están instaladas enla cuenta del usuario actual.
 ```powershell
@@ -82,6 +80,7 @@ Muestra un listado con las aplicaciones .appx que están aprovisionadas en el si
 ```powershell
 Get-AppxProvisionedPackage -Online | Format-Table DisplayName, Version
 ```
+# Aplicaciones convencionales
 ## Listar todas las aplicaciones instaladas en Windows
 Muestra un listado de las aplicaciones convencionales (las no UWP) instalas en Windows.
 ```powershell
@@ -101,6 +100,8 @@ Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "
 
 ## Referencia
 ### Microsoft Docs:
+* [Get-WindowsOptionalFeature](https://docs.microsoft.com/es-es/powershell/module/dism/get-windowsoptionalfeature)
+* [Features On Demand V2 (Capabilities)](https://docs.microsoft.com/es-es/windows-hardware/manufacture/desktop/features-on-demand-v2--capabilities)
 * [Get-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/get-windowscapability)
 * [Add-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/add-windowscapability)
 * [Remove-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/remove-windowscapability)
