@@ -1,87 +1,88 @@
-# Muestra un listado de las características de Windows que están instaladas
+
+## Muestra un listado de las características de Windows que están instaladas
 Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución.
 ```powershell
 Get-WindowsCapability -Online | Where-Object -FilterScript { $_.State -eq "Installed" }
 ```
-# Instalar el framework .Net 3.5
+## Instalar el framework .Net 3.5
 Instala el framework .Net 3.5 en la instalación actual de Windows, estando el origen de instalación (el medio de instalación de Windows) en D:.
 ```powershell
 Add-WindowsCapability -Online -Name NetFx3~~~~ -Source D:\sources\sxs
 ```
 D: es la unidad donde está el medio de instalación de Windows.
-# Eliminar el framework .Net 3.5
+## Eliminar el framework .Net 3.5
 Elimina el framework .Net 3.5 de la instalación actual de Windows
 ```powershell
 Remove-WindowsCapability -Online -Name NetFx3~~~~
 ```
 D: es la unidad donde está el medio de instalación de Windows.
 
-# Eliminar un paquete de aplicación (.appx) de una imagen de Windows
+## Eliminar un paquete de aplicación (.appx) de una imagen de Windows
 Elimina la aplicación indicada de la imagen de Windows (WIM) que tengamos montada en c:\offline.
 Esto elimina la aplicación para todos los usuarios.
 ```powershell
 Remove-AppxProvisionedPackage -Path c:\offline -PackageName Microsoft.BingWeather_4.9.51.0_neutral_~_8wekyb3d8bbwe
 ```
-# Eliminar un paquete de aplicación (.appx) de Windows
+## Eliminar un paquete de aplicación (.appx) de Windows
 Similar a lo anterior, pero el parámetro -online hace que el comando se refiera a la instalación de Windows en ejecución.
 Esto elimina la aplicación para todos los usuarios.
 ```powershell
 Remove-AppxProvisionedPackage -online -PackageName Microsoft.BingWeather_4.9.51.0_neutral_~_8wekyb3d8bbwe
 ```
 
-# Listar las aplicaciones .appx que están instaladas para el usuario actual
+## Listar las aplicaciones .appx que están instaladas para el usuario actual
 Muestra todas las aplicaciones que están instaladas enla cuenta del usuario actual.
 ```powershell
 Get-AppxPackage
 ```
-# Listar las aplicaciones .appx que están instaladas para el usuario actual, pero visualizándolas en modo tabla
+## Listar las aplicaciones .appx que están instaladas para el usuario actual, pero visualizándolas en modo tabla
 Muestra un listado de las aplicaciones instaladas en la cuenta del usuario actual, pero las muestra en formato tabla y visualizando solo el nombre y la versión del paquete.
 ```powershell
 Get-AppxPackage | Format-Table Name, Version
 ```
-# Listar las aplicaciones .appx que están instaladas para el usuario indicado
+## Listar las aplicaciones .appx que están instaladas para el usuario indicado
 Muestra un listado de las aplicaciones instaladas en la cuenta del usuario User01
 ```powershell
 Get-AppxPackage -User User01
 ```
-# Listar las aplicaciones .appx que están instaladas para cada usuario
+## Listar las aplicaciones .appx que están instaladas para cada usuario
 Muestra un listado de las aplicaciones instaladas para cada cuenta de usuario
 ```powershell
 Get-AppxPackage -AllUsers
 ```
-# Comprueba si una aplicación .appx dada está instalada en la cuenta del usuario indicado
+## Comprueba si una aplicación .appx dada está instalada en la cuenta del usuario indicado
 Comprueba si el paquete BingWeather está instalado en la cuenta del usuario User01.
 ```powershell
 Get-AppxPackage -Name *BingWeather* -User User01
 ```
-# Eliminar una aplicación .appx para un usuario
+## Eliminar una aplicación .appx para un usuario
 Elimina la aplicación Microsoft 3D Viewer para el usuario actual
 ```powershell
 Get-AppxPackage -Name *3DViewer* | Remove-AppxPackage
 ```
-# Listar todas las aplicaciones UWP provisionadas en Windows 10
+## Listar todas las aplicaciones UWP provisionadas en Windows 10
 Muestra un listado con las aplicaciones .appx que están aprovisionadas en el sistema y que serán instaladas a cada usuario cuando se cree su perfil.
 ```powershell
 Get-AppxProvisionedPackage -Online | Format-Table DisplayName, Version
 ```
-# Listar todas las aplicaciones instaladas en Windows
+## Listar todas las aplicaciones instaladas en Windows
 Muestra un listado de las aplicaciones convencionales (las no UWP) instalas en Windows.
 ```powershell
 Get-WmiObject -Class Win32_Product | Format-Table Name, Version
 ```
-# Listar las aplicaciones instaladas en Windows 10 (con cliente SCCM instalado)
+## Listar las aplicaciones instaladas en Windows 10 (con cliente SCCM instalado)
 Muestra un listado de las aplicaciones instaladas en el sistema, mostrando para cada una el nombre y la versión. Es igual que el método anterior pero este es más rápido pero solo se puede usar si está instalado el cliente SMS/SCCM.
 ```powershell
 Get-WmiObject -Class Win32Reg_AddRemovePrograms | Format-Table DisplayName, Version
 ```
-# Listar una aplicación en concreto
+## Listar una aplicación en concreto
 Muestra las aplicaciones que en su nombre aparece la palabra Java, mostrando el nombre y la versión.
 ```powershell
 Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "*java*"} | Format-Table Name, Version
 ```
 
 
-# Referencia
+## Referencia
 ### Microsoft Docs:
 * [Get-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/get-windowscapability)
 * [Add-WindowsCapability](https://docs.microsoft.com/es-es/powershell/module/dism/add-windowscapability)
