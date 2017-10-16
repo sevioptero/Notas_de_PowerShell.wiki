@@ -1,8 +1,25 @@
+# Features On Demand V2 (Capabilities)
+## Listar las características opcionales.
+Muestra un listado de las características opcionales que están disponibles en la instalación de Windows en ejecución, y lo hace en formato tabla.
+```powershell
+Get-WindowsOptionalFeature -Online | Format-Table
+```
+## Consultar el estado de las características opcionales.
+Muestra el estado de las características opcionales disponibles en la instalación de Windows en ejecución, en formato tabla.
+```powershell
+Get-WindowsOptionalFeature -Online | Where-Object -FilterScript {$_.State -eq "Enabled"} | Format-Table
+```
+
+## Consultar el estado de una característica en la instalación de Windows en ejecución.
+Muestra el estado de la característica opcional "SMB1Protocol".
+```powershell
+Get-WindowsOptionalFeature -Online | Where-Object -FilterScript {$_.FeatureName -eq "SMB1Protocol"}
+```
 
 ## Muestra un listado de las características de Windows que están instaladas
-Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución.
+Muestra un listado de las "características" de Windows que están instaladas en la instalación de Windows en ejecución, en formato tabla.
 ```powershell
-Get-WindowsCapability -Online | Where-Object -FilterScript { $_.State -eq "Installed" }
+Get-WindowsCapability -Online | Where-Object -FilterScript { $_.State -eq "Installed" } | Format-Table
 ```
 ## Instalar el framework .Net 3.5
 Instala el framework .Net 3.5 en la instalación actual de Windows, estando el origen de instalación (el medio de instalación de Windows) en D:.
