@@ -8,7 +8,7 @@ Podemos enlazar varios comandos canalizando las salidas de estos:
 ```powershell
 Join-Path -Path $vmDestPath -ChildPath $vmClonedDir | Join-Path -ChildPath "$vmId\Virtual Machines\" | Join-Path -ChildPath "$vmId.xml"
 ```
-## Copiar archivos de un ordenador a otro remoto
+## Copiar archivos del ordenador local a otro remoto
 En el ordenador remoto (destino) se debe haber habilitado el PSRemoting.
 ```powershell
 Enable-PSRemoting
@@ -27,10 +27,21 @@ En el ordenador local (destino):
 ```powershell
 $sesion = New-PSSession -ComputerName PC01 -Credential Dominio\Usuario
 Copy-Item "C:\Carpeta\Remota\Archivo.txt" -Destination "C:\Carpeta\Local” -FromSession $sesion
-
+```
+## Contar número de archivos o directorios en una carpeta
+Cuenta el número de archivos y directorios dentro de C:\Windows (sin recursividad).
+```powershell
+(Get-ChildItem -Path c:\windows | Measure-Object).Count
+```
+## Contar número de archivos, directorios y subdirectorios en una carpeta
+Cuenta el número de archivos y directorios dentro de C:\Windows (con recursividad).
+```powershell
+(Get-ChildItem -Path c:\windows -Recurse | Measure-Object).Count
 ```
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
 * [Enable-PSRemoting](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.core/enable-psremoting)
 * [Copy-Item](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/copy-item)
+* [Get-ChildItem](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem)
+* [Measure-Object](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Utility/Measure-Object)
