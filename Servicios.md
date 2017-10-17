@@ -40,7 +40,7 @@ Inicia el servicio bits del equipo RSLAPTOP01.
 Get-Service -Name bits -ComputerName RSLAPTOP01 | Set-Service -Status Running
 ```
 ## Referencia
-###Microsoft Docs:
+### Microsoft Docs:
 * [Get-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-service)
 * [Start-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/start-service)
 * [Stop-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/stop-service)
