@@ -1,41 +1,46 @@
-# Mostrar los servicios de Windows
+## Mostrar los servicios de Windows
 Muestra todos los servicios de Windows
 ```powershell
 Get-Service
 ```
-# Mostrar un servicio
+## Mostrar un servicio
 Muestra el servicio de Windows Update
 ```powershell
 Get-Service -Name wuauserv
 ```
-# Iniciar un servicio 
+## Iniciar un servicio 
 Inicia el servicio de Windows Update
 ```powershell
 Start-Service -Name wuauserv
 ```
-# Detener un servicio 
+## Detener un servicio 
 Detiene el servicio de Windows Update
 ```powershell
 Stop-Service -Name wuauserv
 ```
-# Suspender un servicio 
+## Suspender un servicio 
 Suspende el servicio de Windows Update
 ```powershell
 Suspend-Service -Name wuauserv
 ```
 No todos los servicios se pueden suspender
-# Reiniciar un servicio 
+## Reiniciar un servicio 
 Reinicia el servicio de Windows Update
 ```powershell
 Restart-Service -Name wuauserv
 ```
-# Filtrar servicios
+## Filtrar servicios
 Filtrar la lista de servicios para mostrar los relacionados con Hyper-V
 ```powershell
 Get-Service | Where-Object -FilterScript {$_.DisplayName -like "*hyper-v*"}
 ```
-# Referencia
-Microsoft Docs:
+## Iniciar un servicio de forma remota
+Inicia el servicio bits del equipo RSLAPTOP01.
+```powershell
+Get-Service -Name bits -ComputerName RSLAPTOP01 | Set-Service -Status Running
+```
+## Referencia
+###Microsoft Docs:
 * [Get-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)
 * [Start-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/start-service?view=powershell-5.1)
 * [Stop-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/stop-service?view=powershell-5.1)
