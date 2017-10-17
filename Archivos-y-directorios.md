@@ -38,6 +38,11 @@ Cuenta el número de archivos y directorios dentro de C:\Windows (con recursivid
 ```powershell
 (Get-ChildItem -Path c:\windows -Recurse | Measure-Object).Count
 ```
+## Contar tipos de archivos específicos
+Cuenta archivos TXT y LOG que hay dentro de la carpeta de instalación de Windows, de forma recursiva hasta dos niveles, ignorando errores.
+```powershell
+Get-ChildItem -Path $env:windir -Force -Recurse -Include *.log, *.txt -ErrorAction SilentlyContinue -Depth 2 | Measure-Object | Select-Object -ExpandProperty Count
+```
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
@@ -45,3 +50,4 @@ Cuenta el número de archivos y directorios dentro de C:\Windows (con recursivid
 * [Copy-Item](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/copy-item)
 * [Get-ChildItem](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem)
 * [Measure-Object](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Utility/Measure-Object)
+* [Select-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/select-object)
