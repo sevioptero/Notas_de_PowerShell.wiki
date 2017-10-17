@@ -3,7 +3,7 @@ Agrega el equipo al dominio especificado y reinicia el equipo.
 ```powershell
 Add-Computer -DomainName Domain -Credential Domain\Admin1 -Restart
 ```
-## Saca un equipo al dominio
+## Saca un equipo del dominio
 Elimina el equipo al dominio especificado y reinicia el equipo.
 ```powershell
 Remove-Computer -DomainName Domain -UnjoinDomainCredential Domain\Admin1 -Restart
