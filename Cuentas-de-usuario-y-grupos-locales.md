@@ -15,6 +15,11 @@ Cambia la contraseña y permite que el usuario pueda cambiar la contraseña de u
 $password = Read-Host -AsSecureString
 Set-LocalUser -Name Usuario1 -Password $password -UserMayChangePassword $True
 ```
+## Habilitar una cuenta de usuario local
+Habilita una cuenta de usuario local que está deshabilitada.
+```powershell
+Enable-LocalUser -Name Usuario1
+```
 ## Crear un grupo local
 Crea un grupo de usuarios local
 ```powershell
@@ -40,6 +45,7 @@ Remove-LocalGroupMember -Group "Administradores" -Member "Usuario1"
 * [New-LocalUser](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.LocalAccounts/New-LocalUser)
 * [Remove-LocalUser](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/remove-localuser)
 * [Set-LocalUser](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/set-localuser)
+* [Enable-LocalUser](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/enable-localuser)
 * [New-LocalGroup](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/new-localgroup)
 * [Remove-LocalGroup](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/remove-localgroup)
 * [Add-LocalGroupMember](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/add-localgroupmember)
