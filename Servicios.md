@@ -41,8 +41,9 @@ Get-Service -Name bits -ComputerName RSLAPTOP01 | Set-Service -Status Running
 ```
 ## Referencia
 ###Microsoft Docs:
-* [Get-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)
-* [Start-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/start-service?view=powershell-5.1)
-* [Stop-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/stop-service?view=powershell-5.1)
-* [Suspend-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/suspend-service?view=powershell-5.1)
-* [Restart-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/restart-service?view=powershell-5.1)
+* [Get-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-service)
+* [Start-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/start-service)
+* [Stop-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/stop-service)
+* [Suspend-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/suspend-service)
+* [Restart-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/restart-service)
+* [Set-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/set-service)
