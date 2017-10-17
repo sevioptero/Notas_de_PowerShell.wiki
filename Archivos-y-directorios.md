@@ -1,4 +1,4 @@
-# Crear rutas de directorios
+## Crear rutas de directorios
 Para concatenar varias variables y formar con estas la ruta a un directorio usaremos *Join-Path*.
 Por ejemplo, tenemos las variables $vmDestPath y $vmClonedDir y queremos crear una ruta que sea la unión de estas dos:
 ```powershell
@@ -8,6 +8,17 @@ Podemos enlazar varios comandos canalizando las salidas de estos:
 ```powershell
 Join-Path -Path $vmDestPath -ChildPath $vmClonedDir | Join-Path -ChildPath "$vmId\Virtual Machines\" | Join-Path -ChildPath "$vmId.xml"
 ```
-# Referencia
-### Microsoft Docs 
+## Copiar archivos de un ordenador a otro remoto
+En el ordenador remoto (destino) se debe haber habilitado el PSRemoting.
+```powershell
+Enable-PSRemoting
+```
+En el ordenador local (fuente):
+```powershell
+$Session = New-PSSession -ComputerName "Server01" -Credential "Dominio\Usuario"
+Copy-Item "D:\Folder001\test.log" -Destination "C:\Folder001_Copy\" -ToSession $Session
+```
+## Referencia
+### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
+* [Copy-Item](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/copy-item)
