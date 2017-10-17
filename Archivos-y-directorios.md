@@ -18,7 +18,19 @@ En el ordenador local (fuente):
 $Session = New-PSSession -ComputerName "Server01" -Credential "Dominio\Usuario"
 Copy-Item "D:\Folder001\test.log" -Destination "C:\Folder001_Copy\" -ToSession $Session
 ```
+## Copiar archivos desde un ordenador remoto al ordenador local
+En el ordenador remoto (origen) se debe haber habilitado el PSRemoting.
+```powershell
+Enable-PSRemoting
+```
+En el ordenador local (destino):
+```powershell
+$sesion = New-PSSession -ComputerName PC01 -Credential Dominio\Usuario
+Copy-Item "C:\Carpeta\Remota\Archivo.txt" -Destination "C:\Carpeta\Local” -FromSession $sesion
+
+```
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
+* [Enable-PSRemoting](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.core/enable-psremoting)
 * [Copy-Item](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/copy-item)
