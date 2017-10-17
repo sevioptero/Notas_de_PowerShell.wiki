@@ -20,6 +20,11 @@ Si el equipo pertenece a un dominio hay que sacarlo del dominio antes.
 ```powershell
 Rename-Computer -NewName NombreEquipo -Restart
 ```
+## Obtener la dirección IP de un adaptador de red
+Obtener la dirección IPv4 de un adaptador de red denominado Ethernet.
+```powershell
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object -FilterScript { $_.InterfaceAlias -like "*Ethernet*" } | ForEach-Object { $_.IPAddress }
+```
 ## Obtener la dirección MAC de un adaptador de red
 Obtener la dirección MAC de un adaptador de red Intel.
 ```powershell
@@ -32,3 +37,4 @@ Get-CimInstance win32_networkadapterconfiguration | Where-Object -FilterScript {
 * [Set-NetConnectionProfile](https://docs.microsoft.com/es-es/powershell/module/netconnection/set-netconnectionprofile)
 * [Add-VpnConnection](https://docs.microsoft.com/es-es/powershell/module/vpnclient/add-vpnconnection)
 * [Rename-Computer](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Rename-Computer)
+* [Get-NetIPAddress](https://docs.microsoft.com/es-es/powershell/module/nettcpip/get-netipaddress)
