@@ -14,9 +14,21 @@ Configura una nueva conexión de red VPN.
 ```powershell
 Add-VpnConnection -Name Mi-VPN -ServerAddress vpn.domain.es -TunnelType IKEv2 -AllUserConnection -AuthenticationMethod EAP -EncryptionLevel Required -RememberCredential -PassThru
 ```
+## Cambiar nombre de equipo
+Cambiar el nombre de un equipo y reiniciarlo.
+Si el equipo pertenece a un dominio hay que sacarlo del dominio antes.
+```powershell
+Rename-Computer -NewName NombreEquipo -Restart
+```
+## Obtener la dirección MAC de un adaptador de red
+Obtener la dirección MAC de un adaptador de red Intel.
+```powershell
+Get-CimInstance win32_networkadapterconfiguration | Where-Object -FilterScript {$_.Description -Like "Intel*"} | ForEach-Object {$_.MACAddress}
+```
 ## Referencia
 ### Microsoft Docs:
 * [New-PSDrive](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/New-PSDrive)
 * [Get-NetConnectionProfile](https://docs.microsoft.com/es-es/powershell/module/netconnection/get-netconnectionprofile)
 * [Set-NetConnectionProfile](https://docs.microsoft.com/es-es/powershell/module/netconnection/set-netconnectionprofile)
 * [Add-VpnConnection](https://docs.microsoft.com/es-es/powershell/module/vpnclient/add-vpnconnection)
+* [Rename-Computer](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Rename-Computer)
