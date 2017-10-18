@@ -27,13 +27,40 @@ Consultamos el estado del cifrado de datos en el equipo desde el que nos conecta
 ```powershell
 Get-ChildItem WSMan:\localhost\Client\AllowUnencrypted
 ```
-## Habilitar el tráfico sin crifado
-Deshabilita el cifrado de datos entre equipos
+## Otra forma para consultar el estado del cifrado de datos
+```powershell
+winrm get winrm/config
+```
+## Habilitar el tráfico sin crifado en el servidor
+Deshabilita el cifrado de datos entre equipos en el servidor
+```powershell
+Set-Item WSMan:\localhost\Service\AllowUnencrypted $true
+```
+## Habilitar el tráfico sin crifado en el cliente
+Deshabilita el cifrado de datos entre equipos en el cliente
 ```powershell
 Set-Item WSMan:\localhost\Client\AllowUnencrypted $true
+```
+## Otra forma de habilitar el tráfico sin crifado en el servidor
+Deshabilita el cifrado de datos entre equipos en el servidor
+```powershell
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+```
+## Otra forma de habilitar el tráfico sin crifado en el cliente
+Deshabilita el cifrado de datos entre equipos en el cliente
+```powershell
+winrm set winrm/config/client '@{AllowUnencrypted="true"}'
+```
+## Comprobar si la batería del equipo se está cargando
+Solo funciona en equipos portátiles con batería.
+```powershell
+Get-WmiObject -Class batterystatus -Namespace root\wmi | ForEach-Object { $_.Discharging }
 ```
 ## Referencia
 ### Microsoft Docs:
 * [whoami](https://docs.microsoft.com/es-es/windows-server/administration/windows-commands/whoami)
 * [Select-String](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/select-string)
 * [Start-Process](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Start-Process)
+* [Enable-PSRemoting](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Core/Enable-PSRemoting)
+* [Get-ChildItem](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem)
+* [Set-Item](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Set-Item)
