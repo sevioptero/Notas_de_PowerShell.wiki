@@ -60,7 +60,7 @@ Get-WmiObject -Class batterystatus -Namespace root\wmi | ForEach-Object { $_.Dis
 Cierra la sesión en un equipo remoto.
 Es preciso que la regla WMI-WINMGMT-In-TCP (Instrumental de administración de Windows (WMI de entrada)) del firewall está habilitada.
 ```powershell
-(Get-WmiObject -Class Win32_OperatingSystem -ComputerName mithril).Win32Shutdown(0)
+(Get-WmiObject -Class Win32_OperatingSystem -ComputerName pc01).Win32Shutdown(0)
 ```
 ## Referencia
 ### Microsoft Docs:
