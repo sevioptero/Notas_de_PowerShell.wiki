@@ -56,6 +56,12 @@ Solo funciona en equipos portátiles con batería.
 ```powershell
 Get-WmiObject -Class batterystatus -Namespace root\wmi | ForEach-Object { $_.Discharging }
 ```
+## Cerrar sesión en equipo remoto
+Cierra la sesión en un equipo remoto.
+Es preciso que la regla WMI-WINMGMT-In-TCP (Instrumental de administración de Windows (WMI de entrada)) del firewall está habilitada.
+```powershell
+(Get-WmiObject -Class Win32_OperatingSystem -ComputerName mithril).Win32Shutdown(0)
+```
 ## Referencia
 ### Microsoft Docs:
 * [whoami](https://docs.microsoft.com/es-es/windows-server/administration/windows-commands/whoami)
@@ -64,3 +70,4 @@ Get-WmiObject -Class batterystatus -Namespace root\wmi | ForEach-Object { $_.Dis
 * [Enable-PSRemoting](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Core/Enable-PSRemoting)
 * [Get-ChildItem](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem)
 * [Set-Item](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Set-Item)
+* [Get-WmiObject](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-wmiobject)
