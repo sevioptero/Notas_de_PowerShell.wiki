@@ -63,7 +63,14 @@ Es preciso que la regla WMI-WINMGMT-In-TCP (Instrumental de administración de W
 | Valor | Resultado |
 | ----- | --------- |
 | 0     | Cerrar sesión |
-| 4     | Cerrar sesión de forma forzosa |
+| 4     | Cerrar sesión forzoso |
+| 1     | Apagar equipo |
+| 5     | Apagado forzoso |
+| 2     | Reinicio |
+| 6     | Reinicio forzoso |
+| 8     | Apaga el equipo y desconecta la corriente (si es soportado por el hardware) |
+| 12    | Apaga el equipo de forma forzosa y desconecta la corriente (si es soportado por el hardware) |
+El cierre de sesión o apagado forzoso no espera a que las aplicaciones en ejecución finalicen |
 ```powershell
 (Get-WmiObject -Class Win32_OperatingSystem -ComputerName pc01).Win32Shutdown(0)
 ```
