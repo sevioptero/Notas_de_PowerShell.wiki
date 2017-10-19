@@ -71,4 +71,4 @@ Es preciso que la regla WMI-WINMGMT-In-TCP (Instrumental de administración de W
 * [Get-ChildItem](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem)
 * [Set-Item](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Set-Item)
 * [Get-WmiObject](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-wmiobject)
-* [Win32Shutdown method of the Win32_OperatingSystem class](https://msdn.microsoft.com/es-es/library/aa394058(v=vs.85).aspx)
+* [Win32Shutdown method of the Win32_OperatingSystem class](https://msdn.microsoft.com/es-es/library/aa394058(v=vs.85).aspx){:target="_blank"}
