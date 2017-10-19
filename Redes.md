@@ -30,6 +30,17 @@ Obtener la dirección MAC de un adaptador de red Intel.
 ```powershell
 Get-CimInstance win32_networkadapterconfiguration | Where-Object -FilterScript {$_.Description -Like "Intel*"} | ForEach-Object {$_.MACAddress}
 ```
+## Consultar reglas del firewall de Windows
+Consulta las reglas del firewall que estén relacionadas con WMI.
+```powershell
+Get-NetFirewallRule | Where-Object -FilterScript { $_.DisplayName -like "*wmi*" }
+```
+## Habilitar regla del firewall de Windows
+Habilita una regla del firewall de Windows que ya existe pero está deshabilitada para el perfil Dominio.
+La regla habilitada es WMI-WINMGMT-In-TCP (Instrumental de administración de Windows (WMI de entrada)). 
+```powershell
+Set-NetFirewallRule -Name WMI-WINMGMT-In-TCP -Profile Domain -Enabled true
+```
 ## Referencia
 ### Microsoft Docs:
 * [New-PSDrive](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/New-PSDrive)
@@ -38,3 +49,5 @@ Get-CimInstance win32_networkadapterconfiguration | Where-Object -FilterScript {
 * [Add-VpnConnection](https://docs.microsoft.com/es-es/powershell/module/vpnclient/add-vpnconnection)
 * [Rename-Computer](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Rename-Computer)
 * [Get-NetIPAddress](https://docs.microsoft.com/es-es/powershell/module/nettcpip/get-netipaddress)
+* [Get-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/get-netfirewallrule)
+* [Set-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/set-netfirewallrule)
