@@ -75,6 +75,18 @@ El cierre de sesión o apagado forzoso no espera a que las aplicaciones en ejecu
 ```powershell
 (Get-WmiObject -Class Win32_OperatingSystem -ComputerName pc01).Win32Shutdown(0)
 ```
+## Imprimir números con ceros a la izquierda
+Tenemos una variable que contiene un número y queremos que se imprima con ceros por la izquierda.
+```powershell
+$dni = 5765432
+Write-Host "DNI:" $dni.toString("00000000")
+```
+Otra forma:
+```powershell
+$dni = 5765432
+"DNI: {0:d8}" -f $dni
+```
+
 ## Referencia
 ### Microsoft Docs:
 * [whoami](https://docs.microsoft.com/es-es/windows-server/administration/windows-commands/whoami)
