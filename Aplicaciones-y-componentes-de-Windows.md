@@ -91,6 +91,11 @@ Muestra un listado con las aplicaciones .appx que están aprovisionadas en el si
 ```powershell
 Get-AppxProvisionedPackage -Online | Format-Table DisplayName, Version
 ```
+## Mostrar la ruta de instalación de una aplicación .appx
+Muestra la ubición en la que está instalada la aplicación Microsoft.MSPaint
+```powershell
+Get-AppxProvisionedPackage -Online | Where-Object -FilterScript {$_.DisplayName -eq "Microsoft.MSPaint"} | Select-Object -Property InstallLocation
+```
 # Aplicaciones convencionales
 ## Listar todas las aplicaciones instaladas en Windows
 Muestra un listado de las aplicaciones convencionales (las no UWP) instalas en Windows.
