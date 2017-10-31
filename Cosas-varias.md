@@ -11,6 +11,7 @@ Contenido:
 * [Comprobar si la batería del equipo se está cargando](#comprobar-si-la-batería-del-equipo-se-está-cargando)
 * [Cerrar sesión en equipo remoto](#cerrar-sesión-en-equipo-remoto)
 * [Imprimir números con ceros a la izquierda](#imprimir-números-con-ceros-a-la-izquierda)
+* [Leer valores del teclado directamente a un array](#)
 * [Referencia](#referencia)
 
 ***
@@ -102,6 +103,11 @@ Otra forma:
 ```powershell
 $dni = 5765432
 "DNI: {0:d8}" -f $dni
+```
+## Leer valores del teclado directamente a un array
+Almacena cada uno de los valores leído en una posición del array
+```powershell
+[Array]$ImagesToRemove = (Read-Host "Introduce números de imagen a eliminar (separados por comas)").Split(",") | ForEach-Object {$_.Trim()}
 ```
 
 ## Referencia
