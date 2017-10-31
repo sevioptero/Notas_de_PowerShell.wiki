@@ -11,7 +11,7 @@ Contenido:
 * [Comprobar si la batería del equipo se está cargando](#comprobar-si-la-batería-del-equipo-se-está-cargando)
 * [Cerrar sesión en equipo remoto](#cerrar-sesión-en-equipo-remoto)
 * [Imprimir números con ceros a la izquierda](#imprimir-números-con-ceros-a-la-izquierda)
-* [Leer valores del teclado directamente a un array](#)
+* [Leer valores del teclado directamente a un array](#leer-valores-del-teclado-directamente-a-un-array)
 * [Referencia](#referencia)
 
 ***
