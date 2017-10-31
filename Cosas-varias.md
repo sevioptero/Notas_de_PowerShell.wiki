@@ -1,3 +1,19 @@
+Contenido:
+* [Comprobar si nos encontramos en una sesión de PowerShell con privilegios de administrador]()
+* [Ejecutar PowerShell como administrador]()
+* [Consultar el estado del cifrado de datos en el servidor]()
+* [Consultar el estado del cifrado de datos en el cliente]()
+* [Habilitar el tráfico sin cifrado en el servidor]()
+* [Habilitar el tráfico sin cifrado en el cliente]()
+* [Otra forma de habilitar el tráfico sin cifrado en el servidor]()
+* [Otra forma de habilitar el tráfico sin cifrado en el cliente]()
+* [Comprobar si la batería del equipo se está cargando]()
+* [Cerrar sesión en equipo remoto]()
+* [Imprimir números con ceros a la izquierda]()
+* [Referencia]()
+
+***
+
 ## Comprobar si nos encontramos en una sesión de PowerShell con privilegios de administrador
 Devuelve True si la sesión tiene privilegios de administrador, False si no los tiene.
 ```powershell
@@ -31,22 +47,22 @@ Get-ChildItem WSMan:\localhost\Client\AllowUnencrypted
 ```powershell
 winrm get winrm/config
 ```
-## Habilitar el tráfico sin crifado en el servidor
+## Habilitar el tráfico sin cifrado en el servidor
 Deshabilita el cifrado de datos entre equipos en el servidor
 ```powershell
 Set-Item WSMan:\localhost\Service\AllowUnencrypted $true
 ```
-## Habilitar el tráfico sin crifado en el cliente
+## Habilitar el tráfico sin cifrado en el cliente
 Deshabilita el cifrado de datos entre equipos en el cliente
 ```powershell
 Set-Item WSMan:\localhost\Client\AllowUnencrypted $true
 ```
-## Otra forma de habilitar el tráfico sin crifado en el servidor
+## Otra forma de habilitar el tráfico sin cifrado en el servidor
 Deshabilita el cifrado de datos entre equipos en el servidor
 ```powershell
 winrm set winrm/config/service '@{AllowUnencrypted="true"}'
 ```
-## Otra forma de habilitar el tráfico sin crifado en el cliente
+## Otra forma de habilitar el tráfico sin cifrado en el cliente
 Deshabilita el cifrado de datos entre equipos en el cliente
 ```powershell
 winrm set winrm/config/client '@{AllowUnencrypted="true"}'
