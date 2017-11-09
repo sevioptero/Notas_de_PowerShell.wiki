@@ -12,6 +12,7 @@ Contenido:
 * [Cerrar sesión en equipo remoto](#cerrar-sesión-en-equipo-remoto)
 * [Imprimir números con ceros a la izquierda](#imprimir-números-con-ceros-a-la-izquierda)
 * [Leer valores del teclado directamente a un array](#leer-valores-del-teclado-directamente-a-un-array)
+* [Mostrar un cuadro de diálogo](#)
 * [Referencia](#referencia)
 
 ***
@@ -108,6 +109,13 @@ $dni = 5765432
 Almacena cada uno de los valores leído en una posición del array
 ```powershell
 [Array]$ImagesToRemove = (Read-Host "Introduce números de imagen a eliminar (separados por comas)").Split(",") | ForEach-Object {$_.Trim()}
+```
+
+## Mostrar un cuadro de diálogo
+Muestra un cuadro de diálogo por pantalla
+```powershell
+Add-Type -AssemblyName System.Windows.Forms
+[System.Windows.Forms.MessageBox]::Show("Hola mundo")
 ```
 
 ## Referencia
