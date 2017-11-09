@@ -12,7 +12,7 @@ Contenido:
 * [Cerrar sesión en equipo remoto](#cerrar-sesión-en-equipo-remoto)
 * [Imprimir números con ceros a la izquierda](#imprimir-números-con-ceros-a-la-izquierda)
 * [Leer valores del teclado directamente a un array](#leer-valores-del-teclado-directamente-a-un-array)
-* [Mostrar un cuadro de diálogo](#)
+* [Mostrar un cuadro de diálogo](#mostrar-un-cuadro-de-diálogo)
 * [Referencia](#referencia)
 
 ***
