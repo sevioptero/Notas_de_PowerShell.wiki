@@ -41,6 +41,12 @@ La regla habilitada es WMI-WINMGMT-In-TCP (Instrumental de administración de Wi
 ```powershell
 Set-NetFirewallRule -Name WMI-WINMGMT-In-TCP -Profile Domain -Enabled true
 ```
+## Probar si un puerto está abierto
+Comprueba si el puerto especificado de una máquina está abierto
+```powershell
+Test-NetConnection -ComputerName servidor -Port 80
+```
+
 ## Referencia
 ### Microsoft Docs:
 * [New-PSDrive](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/New-PSDrive)
