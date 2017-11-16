@@ -3,6 +3,7 @@ Contenido:
 * [Consultar las propiedades de un objeto](#consultar-las-propiedades-de-un-objeto)
 * [Obtener un número aleatorio](#obtener-un-número-aleatorio)
 * [Calcular el hash de un archivo](#calcular-el-hash-de-un-archivo)
+* [Referencia](#referencia)
 
 ***
 
