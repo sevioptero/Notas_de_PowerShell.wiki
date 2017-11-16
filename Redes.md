@@ -71,3 +71,4 @@ Test-NetConnection -ComputerName servidor -Port 80
 * [Get-NetIPAddress](https://docs.microsoft.com/es-es/powershell/module/nettcpip/get-netipaddress)
 * [Get-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/get-netfirewallrule)
 * [Set-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/set-netfirewallrule)
+* [Test-NetConnection](https://docs.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection)
