@@ -4,6 +4,7 @@ Contenido:
 * [Iniciar un servicio](#iniciar-un-servicio)
 * [Detener un servicio](#detener-un-servicio)
 * [Suspender un servicio](#suspender-un-servicio)
+* [Reiniciar un servicio](#reiniciar-un-servicio)
 * [Filtrar servicios](#filtrar-servicios)
 * [Iniciar un servicio de forma remota](#iniciar-un-servicio-de-forma-remota)
 * [Referencia](#referencia)
