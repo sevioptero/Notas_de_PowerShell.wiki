@@ -1,13 +1,13 @@
 Contenido:
-* (Crear una nueva cuenta de usuario local)[#crear-una-nueva-cuenta-de-usuario-local]
-* (Eliminar una cuenta de usuario local)[#eliminar-una-cuenta-de-usuario-local]
-* (Cambiar la contraseña y atributos de una cuenta de usuario local)[#cambiar-la-contraseña-y-atributos-de-una-cuenta-de-usuario-local]
-* (Habilitar una cuenta de usuario local)[#habilitar-una-cuenta-de-usuario-local]
-* (Crear un grupo local)[#crear-un-grupo-local]
-* (Elimina un grupo local)[#elimina-un-grupo-local]
-* (Añadir usuarios a un grupo local)[#añadir-usuarios-a-un-grupo-local]
-* (Elimina usuarios de un grupo local)[#elimina-usuarios-de-un-grupo-local]
-* (Referencia)[#referencia]
+* [Crear una nueva cuenta de usuario local](#crear-una-nueva-cuenta-de-usuario-local)
+* [Eliminar una cuenta de usuario local](#eliminar-una-cuenta-de-usuario-local)
+* [Cambiar la contraseña y atributos de una cuenta de usuario local](#cambiar-la-contraseña-y-atributos-de-una-cuenta-de-usuario-local)
+* [Habilitar una cuenta de usuario local](#habilitar-una-cuenta-de-usuario-local)
+* [Crear un grupo local](#crear-un-grupo-local)
+* [Elimina un grupo local](#elimina-un-grupo-local)
+* [Añadir usuarios a un grupo local](#añadir-usuarios-a-un-grupo-local)
+* [Elimina usuarios de un grupo local](#elimina-usuarios-de-un-grupo-local)
+* [Referencia](#referencia]
 
 ***
 
