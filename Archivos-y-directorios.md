@@ -1,3 +1,14 @@
+Contenido:
+* [Crear rutas de directorios][#crear-rutas-de-directorios)
+* [Copiar archivos del ordenador local a otro remoto][#copiar-archivos-del-ordenador-local-a-otro-remoto)
+* [Copiar archivos desde un ordenador remoto al ordenador local][#copiar-archivos-desde-un-ordenador-remoto-al-ordenador-local)
+* [Contar número de archivos o directorios en una carpeta][#contar-número-de-archivos-o-directorios-en-una-carpeta)
+* [Contar número de archivos, directorios y subdirectorios en una carpeta][#contar-número-de-archivos,-directorios-y-subdirectorios-en-una-carpeta)
+* [Contar tipos de archivos específicos][#contar-tipos-de-archivos-específicos)
+* [Referencia][#referencia)
+
+***
+
 ## Crear rutas de directorios
 Para concatenar varias variables y formar con estas la ruta a un directorio usaremos *Join-Path*.
 Por ejemplo, tenemos las variables $vmDestPath y $vmClonedDir y queremos crear una ruta que sea la unión de estas dos:
