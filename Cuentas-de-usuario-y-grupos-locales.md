@@ -7,7 +7,7 @@ Contenido:
 * [Elimina un grupo local](#elimina-un-grupo-local)
 * [Añadir usuarios a un grupo local](#añadir-usuarios-a-un-grupo-local)
 * [Elimina usuarios de un grupo local](#elimina-usuarios-de-un-grupo-local)
-* [Referencia](#referencia]
+* [Referencia](#referencia)
 
 ***
 
