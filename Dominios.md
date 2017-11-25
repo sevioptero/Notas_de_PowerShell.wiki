@@ -1,3 +1,12 @@
+Contenido:
+* [Agregar un equipo al dominio](#agregar-un-equipo-al-dominio)
+* [Saca un equipo del dominio](#saca-un-equipo-del-dominio)
+* [Verificar relación de confianza](#verificar-relación-de-confianza)
+* [Restaurar relación de confianza](#restaurar-relación-de-confianza)
+* [Referencia](#referencia)
+
+***
+
 ## Agregar un equipo al dominio
 Agrega el equipo al dominio especificado y reinicia el equipo.
 ```powershell
