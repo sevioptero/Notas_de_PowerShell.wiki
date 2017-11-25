@@ -1,3 +1,28 @@
+* [Listar las características opcionales](#listar-las-características-opcionales)
+* [Consultar el estado de las características opcionales](#consultar-el-estado-de-las-características-opcionales)
+* [Consultar el estado de una característica en la instalación de Windows en ejecución](#consultar-el-estado-de-una-característica-en-la-instalación-de-windows-en-ejecución)
+* [Añadir Windows Media Player](#añadir-windows-media-player)
+* [Deshabilita Windows Media Player](#deshabilita-windows-media-player)
+* [Muestra un listado de las características de Windows que están instaladas](#muestra-un-listado-de-las-características-de-windows-que-están-instaladas)
+* [Instalar el framework .Net 3.5](#instalar-el-framework-.net-3.5)
+* [Eliminar el framework .Net 3.5](#eliminar-el-framework-.net-3.5)
+* [Eliminar un paquete de aplicación (.appx) de una imagen de Windows](#eliminar-un-paquete-de-aplicación-(.appx)-de-una-imagen-de-windows)
+* [Eliminar un paquete de aplicación (.appx) de Windows](#eliminar-un-paquete-de-aplicación-(.appx)-de-windows)
+* [Listar las aplicaciones .appx que están instaladas para el usuario actual](#listar-las-aplicaciones-.appx-que-están-instaladas-para-el-usuario-actual)
+* [Listar las aplicaciones .appx que están instaladas para el usuario actual, pero visualizándolas en modo tabla](#listar-las-aplicaciones-.appx-que-están-instaladas-para-el-usuario-actual,-pero-visualizándolas-en-modo-tabla)
+* [Listar las aplicaciones .appx que están instaladas para el usuario indicado](#listar-las-aplicaciones-.appx-que-están-instaladas-para-el-usuario-indicado)
+* [Listar las aplicaciones .appx que están instaladas para cada usuario](#listar-las-aplicaciones-.appx-que-están-instaladas-para-cada-usuario)
+* [Comprueba si una aplicación .appx dada está instalada en la cuenta del usuario indicado](#comprueba-si-una-aplicación-.appx-dada-está-instalada-en-la-cuenta-del-usuario-indicado)
+* [Eliminar una aplicación .appx para un usuario](#eliminar-una-aplicación-.appx-para-un-usuario)
+* [Listar todas las aplicaciones UWP provisionadas en Windows 10](#listar-todas-las-aplicaciones-uwp-provisionadas-en-windows-10)
+* [Mostrar la ruta de instalación de una aplicación .appx](#mostrar-la-ruta-de-instalación-de-una-aplicación-.appx)
+* [Listar todas las aplicaciones instaladas en Windows](#listar-todas-las-aplicaciones-instaladas-en-windows)
+* [Listar las aplicaciones instaladas en Windows 10 (con cliente SCCM instalado)](#listar-las-aplicaciones-instaladas-en-windows-10-(con-cliente-sccm-instalado))
+* [Listar una aplicación en concreto](#listar-una-aplicación-en-concreto)
+* [Referencia](#referencia)
+
+***
+
 # Features On Demand V2 (Capabilities)
 ## Listar las características opcionales.
 Muestra un listado de las características opcionales que están disponibles en la instalación de Windows en ejecución, y lo hace en formato tabla.
