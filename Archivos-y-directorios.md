@@ -5,6 +5,7 @@ Contenido:
 * [Contar número de archivos o directorios en una carpeta](#contar-número-de-archivos-o-directorios-en-una-carpeta)
 * [Contar número de archivos, directorios y subdirectorios en una carpeta](#contar-número-de-archivos,-directorios-y-subdirectorios-en-una-carpeta)
 * [Contar tipos de archivos específicos](#contar-tipos-de-archivos-específicos)
+* [Averiguar longitud del nombre completo de archivos y directorios](#averiguar-longitud-del-nombre-completo-de-archivos-y-directorios)
 * [Referencia](#referencia)
 
 ***
@@ -53,6 +54,11 @@ Cuenta el número de archivos y directorios dentro de C:\Windows (con recursivid
 Cuenta archivos TXT y LOG que hay dentro de la carpeta de instalación de Windows, de forma recursiva hasta dos niveles, ignorando errores.
 ```powershell
 Get-ChildItem -Path $env:windir -Force -Recurse -Include *.log, *.txt -ErrorAction SilentlyContinue -Depth 2 | Measure-Object | Select-Object -ExpandProperty Count
+```
+## Averiguar longitud del nombre completo de archivos y directorios
+Queremos averiguar la longitud del path o nombre completo de los archivos de un directorio.
+```powershell
+Get-ChildItem -Path c:\ | Format-Table FullName, @{Label="FullNameLength"; Expression={$_.FullName | ForEach-Object -MemberName Length}}
 ```
 ## Referencia
 ### Microsoft Docs:
