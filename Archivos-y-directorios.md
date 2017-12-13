@@ -7,6 +7,7 @@ Contenido:
 * [Contar tipos de archivos específicos](#contar-tipos-de-archivos-específicos)
 * [Averiguar longitud del nombre completo de archivos y directorios](#averiguar-longitud-del-nombre-completo-de-archivos-y-directorios)
 * [Listar archivos cuya ruta es superior a una longitud dada](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada)
+* [Listar archivos cuya ruta es superior a una longitud dada usando where](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada-usando-where)
 * [Referencia](#referencia)
 
 ***
@@ -66,7 +67,11 @@ Queremos mostrar los archivos cuya ruta o nombre completo tiene una longitud may
 ```powershell
 Get-ChildItem -Path $env:USERPROFILE -Recurse | ForEach-Object -Process { if ($_.FullName.Length -ge 200 ) {Write-Host $_.FullName.Length $_.FullName -ForegroundColor Green } }
 ```
-
+## Listar archivos cuya ruta es superior a una longitud dada usando where
+Queremos mostrar los archivos cuya ruta o nombre completo tiene una longitud mayor o igual a la indicada (en este caso 200). Otra forma usando método where de la colección.
+```powershell
+(Get-ChildItem -Path $env:USERPROFILE -Recurse ).where({$_.FullName.Length -ge 200})
+```
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
