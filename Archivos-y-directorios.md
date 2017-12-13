@@ -6,6 +6,7 @@ Contenido:
 * [Contar número de archivos, directorios y subdirectorios en una carpeta](#contar-número-de-archivos,-directorios-y-subdirectorios-en-una-carpeta)
 * [Contar tipos de archivos específicos](#contar-tipos-de-archivos-específicos)
 * [Averiguar longitud del nombre completo de archivos y directorios](#averiguar-longitud-del-nombre-completo-de-archivos-y-directorios)
+* [Listar archivos cuya ruta es superior a una longitud dada](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada)
 * [Referencia](#referencia)
 
 ***
@@ -56,10 +57,16 @@ Cuenta archivos TXT y LOG que hay dentro de la carpeta de instalación de Window
 Get-ChildItem -Path $env:windir -Force -Recurse -Include *.log, *.txt -ErrorAction SilentlyContinue -Depth 2 | Measure-Object | Select-Object -ExpandProperty Count
 ```
 ## Averiguar longitud del nombre completo de archivos y directorios
-Queremos averiguar la longitud del path o nombre completo de los archivos de un directorio.
+Queremos averiguar la longitud del path o nombre completo de todos los archivos del perfil del usuario actual. La salida la mostramos en formato tabla.
 ```powershell
-Get-ChildItem -Path c:\ | Format-Table FullName, @{Label="FullNameLength"; Expression={$_.FullName | ForEach-Object -MemberName Length}}
+Get-ChildItem -Path $env:USERPROFILE -Recurse | Format-Table @{Label="FullNameLength"; Expression={$_.FullName | ForEach-Object -MemberName Length}}, FullName-MemberName Length}}
 ```
+## Listar archivos cuya ruta es superior a una longitud dada
+Queremos mostrar los archivos cuya ruta o nombre completo tiene una longitud mayor o igual a la indicada (en este caso 200).
+```powershell
+Get-ChildItem -Path $env:USERPROFILE -Recurse | ForEach-Object -Process { if ($_.FullName.Length -ge 200 ) {Write-Host $_.FullName.Length $_.FullName -ForegroundColor Green } }
+```
+
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
@@ -68,3 +75,4 @@ Get-ChildItem -Path c:\ | Format-Table FullName, @{Label="FullNameLength"; Expre
 * [Get-ChildItem](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem)
 * [Measure-Object](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Utility/Measure-Object)
 * [Select-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/select-object)
+* [ForEach-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.core/foreach-object)
