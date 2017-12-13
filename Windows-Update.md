@@ -2,12 +2,12 @@ Contenido:
 
 ***
 
-Get-WUAVersion
-Get-WUIsPendingReboot
-Get-WULastInstallationDate
-Get-WULastScanSuccessDate
-Install-WUUpdates
-Start-WUScan
+* Get-WUAVersion
+* Get-WUIsPendingReboot
+* Get-WULastInstallationDate
+* Get-WULastScanSuccessDate
+* Install-WUUpdates
+* Start-WUScan
 
 ## Referencia
 ### Richard Siddaway's Blog :
