@@ -8,6 +8,7 @@ Contenido:
 * [Filtrar servicios](#filtrar-servicios)
 * [Iniciar un servicio de forma remota](#iniciar-un-servicio-de-forma-remota)
 * [Detener todos los procesos de Internet Explorer](#detener-todos-los-procesos-de-internet-explorer)
+* [Detener todos los procesos que no responden](#detener-todos-los-procesos-que-no-responden)
 * [Referencia](#referencia)
 
 ***
@@ -57,6 +58,11 @@ Get-Service -Name bits -ComputerName RSLAPTOP01 | Set-Service -Status Running
 Detiene todos los procesos iniciados de Internet Explorer
 ```powershell
 Get-Process | Where-Object -FilterScript { $_.Name -like "iexplore*" } | Stop-Process
+```
+## Detener todos los procesos que no responden
+Detiene todos los procesos que no responden
+```powershell
+Get-Process | Where-Object -FilterScript {$_.Responding -eq $false} | Stop-Process
 ```
 ## Referencia
 ### Microsoft Docs:
