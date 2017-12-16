@@ -7,6 +7,7 @@ Contenido:
 * [Reiniciar un servicio](#reiniciar-un-servicio)
 * [Filtrar servicios](#filtrar-servicios)
 * [Iniciar un servicio de forma remota](#iniciar-un-servicio-de-forma-remota)
+* [Detener todos los procesos de Internet Explorer](#detener-todos-los-procesos-de-internet-explorer)
 * [Referencia](#referencia)
 
 ***
@@ -52,6 +53,11 @@ Inicia el servicio bits del equipo RSLAPTOP01.
 ```powershell
 Get-Service -Name bits -ComputerName RSLAPTOP01 | Set-Service -Status Running
 ```
+## Detener todos los procesos de Internet Explorer
+Detiene todos los procesos iniciados de Internet Explorer
+```powershell
+Get-Process | Where-Object -FilterScript { $_.Name -like "iexplore*" } | Stop-Process
+```
 ## Referencia
 ### Microsoft Docs:
 * [Get-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-service)
@@ -60,3 +66,5 @@ Get-Service -Name bits -ComputerName RSLAPTOP01 | Set-Service -Status Running
 * [Suspend-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/suspend-service)
 * [Restart-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/restart-service)
 * [Set-Service](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/set-service)
+* [Get-Process](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-process)
+* [Stop-Process](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/stop-process)
