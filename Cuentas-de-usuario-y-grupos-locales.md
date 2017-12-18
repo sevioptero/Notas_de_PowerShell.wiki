@@ -7,6 +7,7 @@ Contenido:
 * [Elimina un grupo local](#elimina-un-grupo-local)
 * [Añadir usuarios a un grupo local](#añadir-usuarios-a-un-grupo-local)
 * [Elimina usuarios de un grupo local](#elimina-usuarios-de-un-grupo-local)
+* [Obtener el SID de una cuenta de usuario local](#obtener-el-sid-de-una-cuenta-de-usuario-local)
 * [Referencia](#referencia)
 
 ***
@@ -53,6 +54,16 @@ Elimina un usuario del grupo local de Administradores
 ```powershell
 Remove-LocalGroupMember -Group "Administradores" -Member "Usuario1"
 ```
+## Obtener el SID de una cuenta de usuario local
+Obtener el Security ID de una cuenta de usuario local.
+```powershell
+(Get-LocalUser -Name Administrador).SID.Value
+```
+## Obtener el SID de una cuenta de usuario de Active Directory
+Obtener el Security ID de una cuenta de usuario de un dominio.
+```powershell
+(New-Object Security.Principal.NTAccount($Dominio, $Usuario)).Translate([Security.Principal.SecurityIdentifier]).Value
+```
 ## Referencia
 ### Microsoft Docs:
 * [New-LocalUser](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.LocalAccounts/New-LocalUser)
@@ -63,3 +74,4 @@ Remove-LocalGroupMember -Group "Administradores" -Member "Usuario1"
 * [Remove-LocalGroup](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/remove-localgroup)
 * [Add-LocalGroupMember](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/add-localgroupmember)
 * [Remove-LocalGroupMember](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/remove-localgroupmember)
+* [Get-LocalUser](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.localaccounts/get-localuser)
