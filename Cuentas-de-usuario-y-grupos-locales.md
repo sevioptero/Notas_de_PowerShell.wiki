@@ -8,6 +8,7 @@ Contenido:
 * [Añadir usuarios a un grupo local](#añadir-usuarios-a-un-grupo-local)
 * [Elimina usuarios de un grupo local](#elimina-usuarios-de-un-grupo-local)
 * [Obtener el SID de una cuenta de usuario local](#obtener-el-sid-de-una-cuenta-de-usuario-local)
+* [Obtener el SID de una cuenta de usuario de Active Directory](#obtener-el-sid-de-una-cuenta-de-usuario-de-active-directory)
 * [Referencia](#referencia)
 
 ***
