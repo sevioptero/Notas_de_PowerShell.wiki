@@ -1,6 +1,7 @@
 Contenido:
 
 * [Deshabilitar el escaneado en tiempo real](#deshabilitar-el-escaneado-entiempo-real)
+* [Referencia](#referencia)
 
 ***
 
