@@ -8,6 +8,7 @@ Contenido:
 * [Averiguar longitud del nombre completo de archivos y directorios](#averiguar-longitud-del-nombre-completo-de-archivos-y-directorios)
 * [Listar archivos cuya ruta es superior a una longitud dada](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada)
 * [Listar archivos cuya ruta es superior a una longitud dada usando where](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada-usando-where)
+* [Obtener la ruta desde la que se ejecuta el script](#obtener-la-ruta-desde-la-que-se-ejecuta-el-script)
 * [Referencia](#referencia)
 
 ***
@@ -72,6 +73,12 @@ Queremos mostrar los archivos cuya ruta o nombre completo tiene una longitud may
 ```powershell
 (Get-ChildItem -Path $env:USERPROFILE -Recurse ).where({$_.FullName.Length -ge 200})
 ```
+## Obtener la ruta desde la que se ejecuta el script
+Para obtener la ruta desde la que se ha lanzado el script.
+```powershell
+$ScriptDir = Split-Path $script:MyInvocation.MyCommand.Path
+Write-Host "Current script directory is $ScriptDir"
+```
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
@@ -81,3 +88,4 @@ Queremos mostrar los archivos cuya ruta o nombre completo tiene una longitud may
 * [Measure-Object](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Utility/Measure-Object)
 * [Select-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/select-object)
 * [ForEach-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.core/foreach-object)
+* [Split-Path](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/split-path)
