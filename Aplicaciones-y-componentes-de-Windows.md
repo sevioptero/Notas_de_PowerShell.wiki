@@ -18,8 +18,8 @@
 * [Mostrar la ruta de instalación de una aplicación .appx](#mostrar-la-ruta-de-instalación-de-una-aplicación-appx)
 * [Listar todas las aplicaciones instaladas en Windows](#listar-todas-las-aplicaciones-instaladas-en-windows)
 * [Listar las aplicaciones instaladas en Windows 10 (con cliente SCCM instalado)](#listar-las-aplicaciones-instaladas-en-windows-10-(con-cliente-sccm-instalado))
-*[Listar las aplicaciones instaladas, según el registro de Windows, en un equipo remoto](#listar-las-aplicaciones-instaladas-según-el-registro-de-windows-en-un-equipo-remoto)
-*[Listar las aplicaciones instaladas, según Windows Installer, en un equipo remoto](#listar-las-aplicaciones-instaladas-según-windows-installer-en-un-equipo-remoto)
+* [Listar las aplicaciones instaladas, según el registro de Windows, en un equipo remoto](#listar-las-aplicaciones-instaladas-según-el-registro-de-windows-en-un-equipo-remoto)
+* [Listar las aplicaciones instaladas, según Windows Installer, en un equipo remoto](#listar-las-aplicaciones-instaladas-según-windows-installer-en-un-equipo-remoto)
 * [Listar una aplicación en concreto](#listar-una-aplicación-en-concreto)
 * [Referencia](#referencia)
 
