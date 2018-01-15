@@ -139,14 +139,14 @@ Muestra un listado de las aplicaciones instaladas en el equipo remoto indicado, 
 Obtiene el listado consultando la clave HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\. No aparecerán las que al instalarse no se registraron ahí.
 Debe estar habilitada en el Firewall de Windows la regla Instrumental de administración de Windows (WMI de entrada).
 ```powershell
-Invoke-Command -ComputerName aul40-01-der-cr -ScriptBlock { Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* } | Where-Object -FilterScript { $_.Publisher -notlike "*Microsoft*" } | Format-Table -AutoSize -Property DisplayName, DisplayVersion
+Invoke-Command -ComputerName pc01 -ScriptBlock { Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* } | Where-Object -FilterScript { $_.Publisher -notlike "*Microsoft*" } | Format-Table -AutoSize -Property DisplayName, DisplayVersion
 ```
 ## Listar las aplicaciones instaladas, según Windows Installer, en un equipo remoto
 Muestra un listado de las aplicaciones instaladas en el equipo remoto indicado, mostrando para cada una el nombre y la versión. 
 Obtiene el listado consultando a Windows Installer. No aparecerán las que se instalaron sin hacer uso de Windows Installer.
 Debe estar habilitada en el Firewall de Windows la regla Instrumental de administración de Windows (WMI de entrada).
 ```powershell
-Invoke-Command -ComputerName aul40-01-der-cr -ScriptBlock { Get-WmiObject -Class Win32_Product } | Format-Table -AutoSize -Property Name, Version
+Invoke-Command -ComputerName pc01 -ScriptBlock { Get-WmiObject -Class Win32_Product } | Format-Table -AutoSize -Property Name, Version
 ```
 
 ## Listar una aplicación en concreto
