@@ -18,6 +18,8 @@
 * [Mostrar la ruta de instalación de una aplicación .appx](#mostrar-la-ruta-de-instalación-de-una-aplicación-appx)
 * [Listar todas las aplicaciones instaladas en Windows](#listar-todas-las-aplicaciones-instaladas-en-windows)
 * [Listar las aplicaciones instaladas en Windows 10 (con cliente SCCM instalado)](#listar-las-aplicaciones-instaladas-en-windows-10-(con-cliente-sccm-instalado))
+*[Listar las aplicaciones instaladas, según el registro de Windows, en un equipo remoto](#listar-las-aplicaciones-instaladas-según-el-registro-de-windows-en-un-equipo-remoto)
+*[Listar las aplicaciones instaladas, según Windows Installer, en un equipo remoto](#listar-las-aplicaciones-instaladas-según-windows-installer-en-un-equipo-remoto)
 * [Listar una aplicación en concreto](#listar-una-aplicación-en-concreto)
 * [Referencia](#referencia)
 
@@ -132,6 +134,21 @@ Muestra un listado de las aplicaciones instaladas en el sistema, mostrando para 
 ```powershell
 Get-WmiObject -Class Win32Reg_AddRemovePrograms | Format-Table DisplayName, Version
 ```
+## Listar las aplicaciones instaladas, según el registro de Windows, en un equipo remoto
+Muestra un listado de las aplicaciones instaladas en el equipo remoto indicado, mostrando para cada una el nombre y la versión. Excluye las aplicaciones que sean de Microsoft.
+Obtiene el listado consultando la clave HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\. No aparecerán las que al instalarse no se registraron ahí.
+Debe estar habilitada en el Firewall de Windows la regla Instrumental de administración de Windows (WMI de entrada).
+```powershell
+Invoke-Command -ComputerName aul40-01-der-cr -ScriptBlock { Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* } | Where-Object -FilterScript { $_.Publisher -notlike "*Microsoft*" } | Format-Table -AutoSize -Property DisplayName, DisplayVersion
+```
+## Listar las aplicaciones instaladas, según Windows Installer, en un equipo remoto
+Muestra un listado de las aplicaciones instaladas en el equipo remoto indicado, mostrando para cada una el nombre y la versión. 
+Obtiene el listado consultando a Windows Installer. No aparecerán las que se instalaron sin hacer uso de Windows Installer.
+Debe estar habilitada en el Firewall de Windows la regla Instrumental de administración de Windows (WMI de entrada).
+```powershell
+Invoke-Command -ComputerName aul40-01-der-cr -ScriptBlock { Get-WmiObject -Class Win32_Product } | Format-Table -AutoSize -Property Name, Version
+```
+
 ## Listar una aplicación en concreto
 Muestra las aplicaciones que en su nombre aparece la palabra Java, mostrando el nombre y la versión.
 ```powershell
