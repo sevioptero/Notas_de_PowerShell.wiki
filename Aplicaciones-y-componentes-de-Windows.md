@@ -172,3 +172,5 @@ Get-WmiObject -Class Win32_Product | Where-Object -FilterScript {$_.Name -like "
 * [Remove-AppxProvisionedPackage](https://docs.microsoft.com/es-es/powershell/module/dism/remove-appxprovisionedpackage)
 * [Format-Table](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/format-table)
 * [Get-WmiObject](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-wmiobject)
+* [Get-ItemProperty](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-itemproperty)
+* [Invoke-Command](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.core/invoke-command)
