@@ -4,7 +4,7 @@ Contenido:
 ***
 
 ## Formatear un pendrive para crear un medio booteable
-Podemos crear un pendrive que permita arrancar un sistema operativo Windows mediante el sihguiente conjunto de comandos y, una vez formateado, copiando la ISO de Windows al pendrive.
+Podemos crear un pendrive que permita arrancar un sistema operativo Windows mediante el siguiente conjunto de comandos y, una vez formateado el pendrive, copiando la ISO de Windows a este.
 ```powershell
 $Results = Get-Disk |
 Where-Object BusType -eq USB |
