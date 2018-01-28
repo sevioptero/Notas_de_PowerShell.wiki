@@ -128,8 +128,8 @@ Add-Type -AssemblyName System.Windows.Forms
 * [Set-Item](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Set-Item)
 * [Get-WmiObject](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/get-wmiobject)
 * [Win32Shutdown method of the Win32_OperatingSystem class](https://msdn.microsoft.com/es-es/library/aa394058(v=vs.85).aspx)
+* [Aplicar formato a tipos de .NET](https://docs.microsoft.com/es-es/dotnet/standard/base-types/formatting-types)
 ### Microsoft TechNet:
 * [PowerShell: Using the -F format Operator](https://social.technet.microsoft.com/wiki/contents/articles/7855.powershell-using-the-f-format-operator.aspx)
 ### ss64-com
 * [-f Format operator](https://ss64.com/ps/syntax-f-operator.html)
-* [Aplicar formato a tipos de .NET](https://docs.microsoft.com/es-es/dotnet/standard/base-types/formatting-types)
