@@ -132,3 +132,4 @@ Add-Type -AssemblyName System.Windows.Forms
 * [PowerShell: Using the -F format Operator](https://social.technet.microsoft.com/wiki/contents/articles/7855.powershell-using-the-f-format-operator.aspx)
 ### ss64-com
 * [-f Format operator](https://ss64.com/ps/syntax-f-operator.html)
+* [Aplicar formato a tipos de .NET](https://docs.microsoft.com/es-es/dotnet/standard/base-types/formatting-types)
