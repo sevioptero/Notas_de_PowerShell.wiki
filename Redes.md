@@ -42,6 +42,10 @@ Get-NetIPAddress -AddressFamily IPv4 | Where-Object -FilterScript { $_.Interface
 ## Obtener la dirección MAC de un adaptador de red
 Obtener la dirección MAC de un adaptador de red Intel.
 ```powershell
+$((Get-NetAdapter -InterfaceDescription "Intel*").MacAddress).Replace("-",":")
+```
+Otra forma.
+```powershell
 Get-CimInstance win32_networkadapterconfiguration | Where-Object -FilterScript {$_.Description -Like "Intel*"} | ForEach-Object {$_.MACAddress}
 ```
 ## Consultar reglas del firewall de Windows
@@ -72,3 +76,4 @@ Test-NetConnection -ComputerName servidor -Port 80
 * [Get-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/get-netfirewallrule)
 * [Set-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/set-netfirewallrule)
 * [Test-NetConnection](https://docs.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection)
+* [Get-NetAdapter](https://docs.microsoft.com/es-es/powershell/module/netadapter/get-netadapter)
