@@ -10,6 +10,10 @@ Tenemos un único disco duro y queremos consultar la versión del firmware.
 ```powershell
 (Get-Disk -Number 0).FirmwareVersion
 ```
+Tenemos varios discos duros instalados y queremos consultar la versión del firmware de uno de la marca Samsung.
+```powershell
+(Get-Disk | Where-Object -FilterScript { $_.FriendlyName -like "*samsung*" }).FirmwareVersion
+```
 ## Consultar la versión de la BIOS de la placa base
 Podemos consultar la información completa de la BIOS de la placa base:
 ```powershell
@@ -19,10 +23,7 @@ O podemos consultar solo la versión
 ```powershell
 (Get-WmiObject Win32_bios).SMBIOSBIOSVersion
 ```
-Tenemos varios discos duros instalados y queremos consultar la versión del firmware de uno de la marca Samsung.
-```powershell
-(Get-Disk | Where-Object -FilterScript { $_.FriendlyName -like "*samsung*" }).FirmwareVersion
-```
+
 
 ## Referencia
 ### Microsoft Docs
