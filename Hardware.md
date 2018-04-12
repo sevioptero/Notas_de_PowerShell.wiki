@@ -1,6 +1,6 @@
 Contenido:
 * [Consultar la versión del firmware de un disco duro](#consultar-la-versión-del-firmware-de-un-disco-duro)
-* [Consultar la versión de la BIOS de la placa base](#consultar-la-versión-de-la-BIOS-de-la-placa-base)
+* [Consultar la versión de la BIOS de la placa base](#consultar-la-versi%C3%B3n-de-la-bios-de-la-placa-base)
 * [Referencia](#referencia)
 
 ***
