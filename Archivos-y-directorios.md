@@ -102,3 +102,4 @@ Get-ChildItem -Path "F:\*.cmd" -Recurse | Select-String -Pattern "advfirewall fi
 * [Select-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/select-object)
 * [ForEach-Object](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.core/foreach-object)
 * [Split-Path](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.management/split-path)
+* [Select-String](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/select-string)
