@@ -10,6 +10,7 @@ Contenido:
 * [Listar archivos cuya ruta es superior a una longitud dada usando where](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada-usando-where)
 * [Obtener la ruta desde la que se ejecuta el script](#obtener-la-ruta-desde-la-que-se-ejecuta-el-script)
 * [Modificar fecha de creación de un archivo](#modificar-fecha-de-creación-de-un-archivo)
+* [Buscar archivos que contienen un texto en su interior](#buscar-archivos-que-contienen-un-texto-en-su-interior)
 * [Referencia](#referencia)
 
 ***
@@ -86,7 +87,11 @@ Modificamos la fecha de creación a las 0:21 horas del 31/12/2017.
 ```powershell
 Get-ChildItem | ForEach-Object { $_.CreationTime = [System.DateTime]::new(2017, 12, 31, 12, 00, 21) }
 ```
-
+## Buscar archivos que contienen un texto en su interior
+Queremos averiguar qué archivos .cmd contienen el texto "advfirewall firewall", buscando recursivamente.
+```powershell
+Get-ChildItem -Path "F:\*.cmd" -Recurse | Select-String -Pattern "advfirewall firewall"
+```
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
