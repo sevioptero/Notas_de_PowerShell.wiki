@@ -1,6 +1,7 @@
 Contenido:
 * [Consultar la versión del firmware de un disco duro](#consultar-la-versión-del-firmware-de-un-disco-duro)
 * [Consultar la versión de la BIOS de la placa base](#consultar-la-versi%C3%B3n-de-la-bios-de-la-placa-base)
+* [Consultar el número de serie del equipo](#consultar-el-número-de-serie-del-equipo)
 * [Referencia](#referencia)
 
 ***
@@ -23,7 +24,11 @@ O podemos consultar solo la versión
 ```powershell
 (Get-WmiObject Win32_bios).SMBIOSBIOSVersion
 ```
-
+## Consultar el número de serie del equipo
+Podemos consultar el número de serie del equipo.
+```powershell
+(Get-WmiObject Win32_bios).SerialNumber
+```
 
 ## Referencia
 ### Microsoft Docs
