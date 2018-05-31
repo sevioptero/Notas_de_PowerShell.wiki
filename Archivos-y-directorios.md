@@ -11,6 +11,8 @@ Contenido:
 * [Obtener la ruta desde la que se ejecuta el script](#obtener-la-ruta-desde-la-que-se-ejecuta-el-script)
 * [Modificar fecha de creación de un archivo](#modificar-fecha-de-creación-de-un-archivo)
 * [Buscar archivos que contienen un texto en su interior](#buscar-archivos-que-contienen-un-texto-en-su-interior)
+* [Obtener la ruta de la carpeta Mis imágenes del usuario](#obtener-la-ruta-de-la-carpeta-mis-imagenes-del-usuario)
+* [Obtener un listado de todas las Common System Paths](#obtener-un-listado-de-todas-las-common-system-paths)
 * [Referencia](#referencia)
 
 ***
@@ -92,6 +94,65 @@ Queremos averiguar qué archivos .cmd contienen el texto "advfirewall firewall",
 ```powershell
 Get-ChildItem -Path "F:\*.cmd" -Recurse | Select-String -Pattern "advfirewall firewall"
 ```
+## Obtener la ruta de la carpeta Mis imágenes del usuario
+Queremos obtener la ruta de la carpeta de imágenes del usuario.
+```powershell
+[Environment]::GetFolderPath('MyPictures')
+```
+## Obtener un listado de todas las Common System Paths
+Para listar todas las rutas comunes del sistema:
+[Enum]::GetValues([Environment+SpecialFolder])
+Listado de valores de _Common System Paths_
+Valor | Ruta |
+----- | ---- |
+Desktop | C:\Users\Usuario\Desktop
+Programs | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Start Menu\Programs
+MyDocuments | C:\Users\Usuario\Documents
+Favorites | C:\Users\Usuario\Favorites
+Startup | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+Recent | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Recent
+SendTo | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\SendTo
+StartMenu | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Start Menu
+MyMusic | C:\Users\Usuario\Music
+MyVideos | C:\Users\Usuario\Videos
+DesktopDirectory | C:\Users\Usuario\Desktop
+MyComputer | 
+NetworkShortcuts | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Network Shortcuts
+Fonts | C:\Windows\Fonts
+Templates | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Templates
+CommonStartMenu | C:\ProgramData\Microsoft\Windows\Start Menu
+CommonPrograms | C:\ProgramData\Microsoft\Windows\Start Menu\Programs
+CommonStartup | C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup
+CommonDesktopDirectory | C:\Users\Public\Desktop
+ApplicationData | C:\Users\Usuario\AppData\Roaming
+PrinterShortcuts | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Printer Shortcuts
+LocalApplicationData | C:\Users\Usuario\AppData\Local
+InternetCache | C:\Users\Usuario\AppData\Local\Microsoft\Windows\INetCache
+Cookies | C:\Users\Usuario\AppData\Local\Microsoft\Windows\INetCookies
+History | C:\Users\Usuario\AppData\Local\Microsoft\Windows\History
+CommonApplicationData | C:\ProgramData
+Windows | C:\Windows
+System | C:\Windows\system32
+ProgramFiles | C:\Program Files
+MyPictures | C:\Users\Usuario\Pictures
+UserProfile | C:\Users\Usuario
+SystemX86 | C:\Windows\SysWOW64
+ProgramFilesX86 | C:\Program Files (x86)
+CommonProgramFiles | C:\Program Files\Common Files
+CommonProgramFilesX86 | C:\Program Files (x86)\Common Files
+CommonTemplates | C:\ProgramData\Microsoft\Windows\Templates
+CommonDocuments | C:\Users\Public\Documents
+CommonAdminTools | C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools
+AdminTools | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Administrative Tools
+CommonMusic | C:\Users\Public\Music
+CommonPictures | C:\Users\Public\Pictures
+CommonVideos | C:\Users\Public\Videos
+Resources | C:\Windows\resources
+LocalizedResources | 
+CommonOemLinks | 
+CDBurning | C:\Users\Usuario\AppData\Local\Microsoft\Windows\Burn\Burn
+
+
 ## Referencia
 ### Microsoft Docs:
 * [Join-Path](https://docs.microsoft.com/es-es/powershell/module/Microsoft.PowerShell.Management/Join-Path)
