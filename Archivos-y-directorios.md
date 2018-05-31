@@ -11,7 +11,7 @@ Contenido:
 * [Obtener la ruta desde la que se ejecuta el script](#obtener-la-ruta-desde-la-que-se-ejecuta-el-script)
 * [Modificar fecha de creación de un archivo](#modificar-fecha-de-creación-de-un-archivo)
 * [Buscar archivos que contienen un texto en su interior](#buscar-archivos-que-contienen-un-texto-en-su-interior)
-* [Obtener la ruta de la carpeta Mis imágenes del usuario](#obtener-la-ruta-de-la-carpeta-mis-imagenes-del-usuario)
+* [Obtener la ruta de la carpeta Mis imágenes del usuario](#obtener-la-ruta-de-la-carpeta-mis-imágenes-del-usuario)
 * [Obtener un listado de todas las Common System Paths](#obtener-un-listado-de-todas-las-common-system-paths)
 * [Referencia](#referencia)
 
