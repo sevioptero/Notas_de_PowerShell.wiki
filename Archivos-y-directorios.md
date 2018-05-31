@@ -101,7 +101,9 @@ Queremos obtener la ruta de la carpeta de imágenes del usuario.
 ```
 ## Obtener un listado de todas las Common System Paths
 Para listar todas las rutas comunes del sistema:
+```powershell
 [Enum]::GetValues([Environment+SpecialFolder])
+```
 Listado de valores de _Common System Paths_
 
 | Valor | Ruta |
