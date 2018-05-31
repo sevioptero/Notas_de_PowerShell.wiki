@@ -104,8 +104,8 @@ Para listar todas las rutas comunes del sistema:
 [Enum]::GetValues([Environment+SpecialFolder])
 Listado de valores de _Common System Paths_
 
-| Valor | Ruta | |
-| ----- | ---- | |
+| Valor | Ruta |
+| ----- | ---- |
 | Desktop | C:\Users\Usuario\Desktop |
 | Programs | C:\Users\Usuario\AppData\Roaming\Microsoft\Windows\Start Menu\Programs |
 | MyDocuments | C:\Users\Usuario\Documents |
