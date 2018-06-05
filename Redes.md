@@ -6,7 +6,8 @@ Contenido:
 * [Obtener la dirección IP de un adaptador de red](#obtener-la-dirección-ip-de-un-adaptador-de-red)
 * [Obtener la dirección MAC de un adaptador de red](#obtener-la-dirección-mac-de-un-adaptador-de-red)
 * [Consultar reglas del firewall de Windows](#consultar-reglas-del-firewall-de-windows)
-* [Habilitar regla del firewall de Windows](#habilitar-regla-del-firewall-de-windows)
+* [Habilitar regla del firewall de Windows (WMI-WINMGMT-In-TCP)](#habilitar-regla-del-firewall-de-windows-wmi-winmgmt-in-tcp)
+* [Crear regla del firewall de Windows (Respuesta a ping icmp v4)](#crear-regla-del-firewall-de-windows-respuesta-a-ping-icmp-v4)
 * [Probar si un puerto está abierto](#probar-si-un-puerto-está-abierto)
 * [Referencia](#referencia)
 
