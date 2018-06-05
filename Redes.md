@@ -53,11 +53,17 @@ Consulta las reglas del firewall que estén relacionadas con WMI.
 ```powershell
 Get-NetFirewallRule | Where-Object -FilterScript { $_.DisplayName -like "*wmi*" }
 ```
-## Habilitar regla del firewall de Windows
+## Habilitar regla del firewall de Windows (WMI-WINMGMT-In-TCP)
 Habilita una regla del firewall de Windows que ya existe pero está deshabilitada para el perfil Dominio.
 La regla habilitada es WMI-WINMGMT-In-TCP (Instrumental de administración de Windows (WMI de entrada)). 
 ```powershell
 Set-NetFirewallRule -Name WMI-WINMGMT-In-TCP -Profile Domain -Enabled true
+```
+## Crear regla del firewall de Windows (Respuesta a ping icmp v4)
+Crea una regla del firewall de Windows para el perfil Dominio.
+La regla creada es la respuesta al comando ping por icmp v4.
+```powershell
+New-NetFirewallRule -DisplayName "Respuesta Ping ICMPv4" -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -Action Allow
 ```
 ## Probar si un puerto está abierto
 Comprueba si el puerto especificado de una máquina está abierto
@@ -75,5 +81,6 @@ Test-NetConnection -ComputerName servidor -Port 80
 * [Get-NetIPAddress](https://docs.microsoft.com/es-es/powershell/module/nettcpip/get-netipaddress)
 * [Get-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/get-netfirewallrule)
 * [Set-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/set-netfirewallrule)
+* [New-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/new-netfirewallrule)
 * [Test-NetConnection](https://docs.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection)
 * [Get-NetAdapter](https://docs.microsoft.com/es-es/powershell/module/netadapter/get-netadapter)
