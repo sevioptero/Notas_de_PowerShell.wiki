@@ -5,6 +5,7 @@ Contenido:
 * [Cambiar nombre de equipo](#cambiar-nombre-de-equipo)
 * [Obtener la dirección IP de un adaptador de red](#obtener-la-dirección-ip-de-un-adaptador-de-red)
 * [Obtener la dirección MAC de un adaptador de red](#obtener-la-dirección-mac-de-un-adaptador-de-red)
+* [Obtener la dirección MAC de un adaptador de red de un equipo remoto](#obtener-la-dirección-mac-de-un-adaptador-de-red-de-un-equipo-remoto)
 * [Consultar reglas del firewall de Windows](#consultar-reglas-del-firewall-de-windows)
 * [Habilitar regla del firewall de Windows (WMI-WINMGMT-In-TCP)](#habilitar-regla-del-firewall-de-windows-wmi-winmgmt-in-tcp)
 * [Crear regla del firewall de Windows (Respuesta a ping icmp v4)](#crear-regla-del-firewall-de-windows-respuesta-a-ping-icmp-v4)
@@ -49,6 +50,11 @@ Otra forma.
 ```powershell
 Get-CimInstance win32_networkadapterconfiguration | Where-Object -FilterScript {$_.Description -Like "Intel*"} | ForEach-Object {$_.MACAddress}
 ```
+## Obtener la dirección MAC de un adaptador de red de un equipo remoto
+Obtener la dirección MAC de un adaptador de red Ethernet de un equipo remoto. En el equipo remoto se debe haber habilitado WinRM mediante Enable-PSRemoting.
+```powershell
+Invoke-Command -ComputerName PC01 -ScriptBlock { (Get-NetAdapter -Name Ethernet ).MacAddress }
+```
 ## Consultar reglas del firewall de Windows
 Consulta las reglas del firewall que estén relacionadas con WMI.
 ```powershell
@@ -85,3 +91,4 @@ Test-NetConnection -ComputerName servidor -Port 80
 * [New-NetFirewallRule](https://docs.microsoft.com/es-es/powershell/module/netsecurity/new-netfirewallrule)
 * [Test-NetConnection](https://docs.microsoft.com/es-es/powershell/module/nettcpip/test-netconnection)
 * [Get-NetAdapter](https://docs.microsoft.com/es-es/powershell/module/netadapter/get-netadapter)
+* [Invoke-Command](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/invoke-command)
