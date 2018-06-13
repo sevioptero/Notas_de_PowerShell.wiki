@@ -80,6 +80,10 @@ Queremos mostrar los archivos cuya ruta o nombre completo tiene una longitud may
 ## Obtener la ruta desde la que se ejecuta el script
 Para obtener la ruta desde la que se ha lanzado el script.
 ```powershell
+Split-Path -Path $PSCommandPath -Parent
+```
+Y otra forma es:
+```powershell
 $ScriptDir = Split-Path $script:MyInvocation.MyCommand.Path
 Write-Host "Current script directory is $ScriptDir"
 ```
