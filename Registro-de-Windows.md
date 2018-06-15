@@ -4,7 +4,7 @@ Contenido:
 ***
 
 ## Consultar el contenido de un valor del registro
-Para consultar el contenido del valor "Current Version" que es ta en la clave "HKLM\SOFTWARE\R-core\R".
+Para consultar el contenido del valor "Current Version" que está en la clave "HKLM\SOFTWARE\R-core\R".
 ```powershell
 Get-ItemPropertyValue -Path "HKLM:\SOFTWARE\R-core\R" -Name "Current Version"
 ```
