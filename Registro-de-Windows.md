@@ -1,10 +1,10 @@
 Contenido:
-* [Comprobar que exite un valor del registro](#comprobar-que-exite-un-valor-del-registro)
+* [Comprobar que existe un valor del registro](#comprobar-que-existe-un-valor-del-registro)
 * [Consultar el contenido de un valor del registro](#consultar-el-contenido-de-un-valor-del-registro)
 
 ***
 
-## Comprobar que exite un valor del registro
+## Comprobar que existe un valor del registro
 Para consultar si existe el valor "Current Version" en la clave "HKLM\SOFTWARE\R-core\R".
 ```powershell
 (Get-ItemProperty -Path "HKLM:\Software\R-core\R" -Name "Current Version") -ne $null
