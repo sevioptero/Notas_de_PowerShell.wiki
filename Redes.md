@@ -42,9 +42,9 @@ Obtener la dirección IPv4 de un adaptador de red denominado Ethernet.
 Get-NetIPAddress -AddressFamily IPv4 | Where-Object -FilterScript { $_.InterfaceAlias -like "*Ethernet*" } | ForEach-Object { $_.IPAddress }
 ```
 ## Obtener la dirección MAC de un adaptador de red
-Obtener la dirección MAC de un adaptador de red Intel, separando los dígitos con :
+Obtener la dirección MAC de un adaptador de red Intel, pasar letras a minúsculas y separar los dígitos con :
 ```powershell
-$((Get-NetAdapter -InterfaceDescription "Intel*").MacAddress).Replace("-",":")
+$((Get-NetAdapter -InterfaceDescription "Intel*").MacAddress).tolower().Replace("-",":")
 ```
 Otra forma.
 ```powershell
