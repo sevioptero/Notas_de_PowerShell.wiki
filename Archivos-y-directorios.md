@@ -93,6 +93,11 @@ Modificamos la fecha de creación a las 0:21 horas del 31/12/2017.
 ```powershell
 Get-ChildItem | ForEach-Object { $_.CreationTime = [System.DateTime]::new(2017, 12, 31, 12, 00, 21) }
 ```
+## Modificar fecha de modificación de un archivo
+Para modificar la fecha/hora de modificación de un archivo sin editarlo, a la fecha/hora actual.
+```powershell
+(Get-ChildItem -Path ".\Archivo.txt").LastWriteTime = Get-Date
+```
 ## Buscar archivos que contienen un texto en su interior
 Queremos averiguar qué archivos .cmd contienen el texto "advfirewall firewall", buscando recursivamente.
 ```powershell
