@@ -10,6 +10,7 @@ Contenido:
 * [Listar archivos cuya ruta es superior a una longitud dada usando where](#listar-archivos-cuya-ruta-es-superior-a-una-longitud-dada-usando-where)
 * [Obtener la ruta desde la que se ejecuta el script](#obtener-la-ruta-desde-la-que-se-ejecuta-el-script)
 * [Modificar fecha de creación de un archivo](#modificar-fecha-de-creación-de-un-archivo)
+* [Actualizar fecha de modificación de un archivo](#actualizar-fecha-de-modificación-de-un-archivo)
 * [Buscar archivos que contienen un texto en su interior](#buscar-archivos-que-contienen-un-texto-en-su-interior)
 * [Obtener la ruta de la carpeta Mis imágenes del usuario](#obtener-la-ruta-de-la-carpeta-mis-imágenes-del-usuario)
 * [Obtener un listado de todas las Common System Paths](#obtener-un-listado-de-todas-las-common-system-paths)
@@ -93,7 +94,7 @@ Modificamos la fecha de creación a las 0:21 horas del 31/12/2017.
 ```powershell
 Get-ChildItem | ForEach-Object { $_.CreationTime = [System.DateTime]::new(2017, 12, 31, 12, 00, 21) }
 ```
-## Modificar fecha de modificación de un archivo
+## Actualizar fecha de modificación de un archivo
 Para modificar la fecha/hora de modificación de un archivo sin editarlo, a la fecha/hora actual.
 ```powershell
 (Get-ChildItem -Path ".\Archivo.txt").LastWriteTime = Get-Date
