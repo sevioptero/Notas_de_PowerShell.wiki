@@ -119,7 +119,7 @@ Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.MessageBox]::Show("Hola mundo")
 ```
 # Generar una lista de nombres de equipo numerados por orden
-Para generar una lista de nombrs de equipo que sigan el patrón aulXX-00-abc-de.
+Para generar una lista de nombres de equipo que sigan el patrón aulXX-00-abc-de, entre 01 y 40.
 ```powershell
 1..40 | Write-Output -InputObject { " aul{0:d2}-00-abc-de " -f $_}
 ```
