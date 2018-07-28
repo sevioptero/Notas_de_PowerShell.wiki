@@ -13,6 +13,7 @@ Contenido:
 * [Imprimir números con ceros a la izquierda](#imprimir-números-con-ceros-a-la-izquierda)
 * [Leer valores del teclado directamente a un array](#leer-valores-del-teclado-directamente-a-un-array)
 * [Mostrar un cuadro de diálogo](#mostrar-un-cuadro-de-diálogo)
+* [Generar una lista de nombres de equipo numerados por orden](#generar-una-lista-de-nombres-de-equipo-numerados-por-orden
 * [Referencia](#referencia)
 
 ***
@@ -116,6 +117,11 @@ Muestra un cuadro de diálogo por pantalla
 ```powershell
 Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.MessageBox]::Show("Hola mundo")
+```
+# Generar una lista de nombres de equipo numerados por orden
+Para generar una lista de nombrs de equipo que sigan el patrón aulXX-00-abc-de.
+```powershell
+1..40 | Write-Output -InputObject { " aul{0:d2}-00-abc-de " -f $_}
 ```
 
 ## Referencia
