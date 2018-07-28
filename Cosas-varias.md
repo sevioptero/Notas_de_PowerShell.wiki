@@ -13,7 +13,7 @@ Contenido:
 * [Imprimir números con ceros a la izquierda](#imprimir-números-con-ceros-a-la-izquierda)
 * [Leer valores del teclado directamente a un array](#leer-valores-del-teclado-directamente-a-un-array)
 * [Mostrar un cuadro de diálogo](#mostrar-un-cuadro-de-diálogo)
-* [Generar una lista de nombres de equipo numerados por orden](#generar-una-lista-de-nombres-de-equipo-numerados-por-orden
+* [Generar una lista de nombres de equipo numerados por orden](#generar-una-lista-de-nombres-de-equipo-numerados-por-orden)
 * [Referencia](#referencia)
 
 ***
