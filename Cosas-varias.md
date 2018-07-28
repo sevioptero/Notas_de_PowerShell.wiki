@@ -137,6 +137,7 @@ Para generar una lista de nombres de equipo que sigan el patrón aulXX-00-abc-de
 * [Aplicar formato a tipos de .NET](https://docs.microsoft.com/es-es/dotnet/standard/base-types/formatting-types)
 ### Microsoft MSDN:
 * [Win32Shutdown method of the Win32_OperatingSystem class](https://msdn.microsoft.com/es-es/library/aa394058(v=vs.85).aspx)
+### Microsoft TechNet:
 * [PowerShell: Using the -F format Operator](https://social.technet.microsoft.com/wiki/contents/articles/7855.powershell-using-the-f-format-operator.aspx)
 ### ss64-com
 * [-f Format operator](https://ss64.com/ps/syntax-f-operator.html)
