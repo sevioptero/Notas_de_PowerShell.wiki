@@ -19,6 +19,10 @@ $PSVersionTable
 ## Obtener la versión de Windows
 Para consultar la versión que tenemos instalada de Windows.
 ```powershell
+(Get-Host).Version
+```
+Otra forma:
+```powershell
 (Get-CimInstance -ClassName Win32_OperatingSystem).Version
 ```
 Otra forma:
@@ -29,5 +33,6 @@ Otra forma:
 ## Recursos
 ### Microsoft Docs
 * [Get-CimInstance](https://docs.microsoft.com/es-es/powershell/module/cimcmdlets/get-ciminstance)
+* [Get-Host](https://docs.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-host)
 ### Microsoft MSDN
 * [System.Environment](https://msdn.microsoft.com/es-es/library/system.environment(v=vs.110).aspx)
