@@ -1,4 +1,8 @@
-%%TOC%%
+Contenido:
+* [Obtener la arquitectura del sistema](#obtener-la-arquitectura-del-sistema)
+* [Consultar la versión de PowerShell instalada](#consultar-la-versión-de-powershell-instalada)
+* [Obtener la versión de Windows](#obtener-la-versión-de-windows)
+* [Recursos](#recursos)
 
 ***
 
